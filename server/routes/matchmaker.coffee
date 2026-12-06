@@ -32,6 +32,7 @@ RankDivisionLookup = require '../../app/sdk/rank/rankDivisionLookup'
 CosmeticsFactory = require '../../app/sdk/cosmetics/cosmeticsFactory'
 
 createSinglePlayerGame = require '../lib/create_single_player_game'
+CustomLadderDecks = require '../ai/decks/custom_ladder_decks'
 
 isMatchmakingActiveAsync = require '../../worker/get_matchmaking_status.coffee'
 getGameServerAsync = require '../../worker/get_gameserver.coffee'
@@ -180,7 +181,7 @@ router.post "/matchmaking", (req, res, next) ->
           findRankMetricPromise,
           knex("users").where('id',userId).first('top_rank'),
           knex("user_progression").where('user_id',userId).first('loss_streak','win_streak','win_count','loss_count','game_count','last_opponent_id'),
-          knex("users").where('is_bot',true).offset(knex.raw('floor(random()*110)')).first('id','username')
+          knex("users").where('is_bot',true).orderByRaw('random()').first('id','username')
         ])
       .spread (rankMetric,rankRow,lossStreakRow,randomBotRow) ->
 
@@ -201,13 +202,12 @@ router.post "/matchmaking", (req, res, next) ->
         # we will add a probability to match you against a practice bot where you have a decent chance to win
         maxWinsBeforeNoBot = 30
         isLadderGame = gameType != GameType.Gauntlet and gameType != GameType.Friendly and gameType != GameType.Casual
-        isPlayerEligibleForBots = rankMetric >= RankDivisionLookup.Silver
+        isPlayerEligibleForBots = true
         botProbability = 0.33 * lossStreak - win_count / maxWinsBeforeNoBot
         botProbability = Math.max(0,botProbability)
         botProbability = if gameType == GameType.Rift then 1.0 else botProbability
         # if this user's NEVER won a game, give them a bot 100% of the time
-        if win_count == 0
-          botProbability = 1.0
+        botProbability = 1.0
         Logger.module("MATCHMAKING").debug "#{gameType.yellow} request for user: #{userId} : rank metric: #{rankMetric} : eligible for bot: #{isPlayerEligibleForBots} : bot probability #{botProbability}"
         if randomBotRow? and isLadderGame and isPlayerEligibleForBots and (Math.random() < botProbability)
           Logger.module("MATCHMAKING").debug "matching #{userId} with bot"
@@ -231,7 +231,7 @@ router.post "/matchmaking", (req, res, next) ->
             # add token so we can track whether user is still in matchmaking
             Redis.TokenManager.add(token),
             # after 5-10s match them into bot mode
-            Promise.delay(5000 + Math.random() * 5000)
+            Promise.delay(2000)
           ]).spread ()->
             # check if player is still in matchmaking
             return Redis.TokenManager.get(userId)
@@ -252,11 +252,14 @@ router.post "/matchmaking", (req, res, next) ->
                   FactionsLookup.Faction6
                 ])
 
-                # get random general from faction
-                aiGeneralId = _.sample(FactionFactory.generalIdsForFaction(aiFactionId).slice(0,2))
+                # assign signature archetype & general for this bot
+                botArchetype = CustomLadderDecks.getArchetypeForBot(randomBotRow.id)
+                aiGeneralId = botArchetype.generalId
+                aiDeckId = botArchetype.deckId
+                Logger.module("MATCHMAKING").debug "Bot #{randomBotRow.username} playing #{botArchetype.name} (#{aiDeckId})"
 
                 # ramp difficulty from 20% to max
-                aiDifficulty = 0.2 + 0.8 * Math.min(1.0, Math.max(0, win_count - loss_count) / 10)
+                aiDifficulty = Math.min(1.0, Math.max(0.25, 1.0 - (rankMetric / 30) * 0.75))
 
                 # bots should use around ~12 random cards
                 aiNumRandomCards = Math.floor(CONFIG.MAX_DECK_SIZE * 0.3)
@@ -265,7 +268,7 @@ router.post "/matchmaking", (req, res, next) ->
                   # remove user from token manager
                   Redis.TokenManager.remove(userId)
                   # create game
-                  createSinglePlayerGame(userId,name,gameType,existingToken.deck,cardBackId,battleMapIndexesToSampleFrom,randomBotRow.id,randomBotRow.username,aiGeneralId,null,aiDifficulty,aiNumRandomCards,null,ticketId,null)
+                  createSinglePlayerGame(userId,name,gameType,existingToken.deck,cardBackId,battleMapIndexesToSampleFrom,randomBotRow.id,randomBotRow.username,aiGeneralId,aiDeckId,aiDifficulty,0,null,ticketId,null)
                 ])
           .catch (error) ->
             Logger.module("MATCHMAKING").error "ERROR: bot match for #{userId} failed! #{error.messsage or error}".red

@@ -233,12 +233,10 @@ class CardFactory_CoreshatterSet_Faction3
       card.setCardSetId(CardSet.Coreshatter)
       card.factionId = Factions.Faction3
       card.name = "Fifth Canopic"
-      card.setDescription("The enemy General cannot cast their Bloodbound Spell.")
       card.atk = 4
-      card.maxHP = 8
+      card.maxHP = 8 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 5
       card.rarityId = Rarity.Epic
-      card.setInherentModifiersContextObjects([ModifierEnemyCannotCastBBS.createContextObject()])
       card.setFXResource(["FX.Cards.Neutral.SunElemental"])
       card.setBoundingBoxWidth(50)
       card.setBoundingBoxHeight(90)

@@ -125,7 +125,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.Shadowspawn}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Shadowspawn)
 
     if (identifier == Cards.Faction4.AltGeneral)
       card = new Unit(gameSession)
@@ -169,7 +169,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.AbyssalScar}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was AbyssalScar)
 
     if (identifier == Cards.Faction4.ThirdGeneral)
       card = new Unit(gameSession)
@@ -214,7 +214,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.SacrificeBBS}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was SacrificeBBS)
 
     if (identifier == Cards.Faction4.AbyssalCrawler)
       card = new Unit(gameSession)
@@ -696,7 +696,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 6
       card.maxHP = 6
-      card.manaCost = 8
+      card.manaCost = 7
       card.rarityId = Rarity.Legendary
       card.setInherentModifiersContextObjects([  ModifierFirstBlood.createContextObject(), ModifierDamageGeneralOnAttack.createContextObject(4)  ])
 
@@ -738,11 +738,13 @@ class CardFactory_CoreSet_Faction4
     if (identifier == Cards.Spell.Shadowspawn)
       card = new SpellShadowspawn(gameSession)
       card.factionId = Factions.Faction4
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.Shadowspawn
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_4_spell_shadowspawn_name")
       card.setDescription(i18next.t("cards.faction_4_spell_shadowspawn_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.cardDataOrIndexToSpawn = {id: Cards.Faction4.Wraithling}
       card.setFXResource(["FX.Cards.Spell.Shadowspawn"])
       card.setBaseSoundResource(
@@ -756,12 +758,14 @@ class CardFactory_CoreSet_Faction4
     if (identifier == Cards.Spell.AbyssalScar)
       card = new SpellAbyssalScar(gameSession)
       card.factionId = Factions.Faction4
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.AbyssalScar
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_4_spell_abyssal_scar_name")
       card.setDescription(i18next.t("cards.faction_4_spell_abyssal_scar_description"))
       card.addKeywordClassToInclude(ModifierStackingShadows)
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.damageAmount = 1
       dyingWishContextObject = ModifierShadowScar.createContextObject({id: Cards.Tile.Shadow})
       dyingWishContextObject.durationEndTurn = 1
@@ -780,13 +784,15 @@ class CardFactory_CoreSet_Faction4
     if (identifier == Cards.Spell.SacrificeBBS)
       card = new SpellSacrificeBBS(gameSession)
       card.factionId = Factions.Faction4
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.SacrificeBBS
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.spellFilterType = SpellFilterType.AllyDirect
       card.canTargetGeneral = false
       card.name = i18next.t("cards.faction_4_spell_malice_name")
       card.setDescription(i18next.t("cards.faction_4_spell_malice_desc"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.setFollowups([{
         id: Cards.Spell.SpawnEntity
         cardDataOrIndexToSpawn: {id: Cards.Faction4.Husk}

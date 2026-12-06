@@ -3,6 +3,7 @@ Shared global object for Properties/Defines/Aliases
  - static properties should be defined in ALL_CAPS
  - dynamic properties should be defined in camelCase
  - do not include resources in this file
+ - Classic 2-draw mod
 *************************************************************************** */
 const CONFIG = {};
 
@@ -298,7 +299,7 @@ CONFIG.STARTING_MANA = 2;
 // max number of cards a player may have in hand at a time
 CONFIG.MAX_HAND_SIZE = 6;
 // number of cards players start with in hand
-CONFIG.STARTING_HAND_SIZE = 5;
+CONFIG.STARTING_HAND_SIZE = 3;
 // number of cards players may mulligan
 CONFIG.STARTING_HAND_REPLACE_COUNT = 2;
 // content size of cards in player hand
@@ -367,10 +368,9 @@ CONFIG.FORMATTING_ENGINE = {
 CONFIG.HAND_OFFSET_X = -CONFIG.HAND_CARD_SIZE * 0.3;
 CONFIG.HAND_OFFSET_Y = 10.0;
 // players draw up to CARD_DRAW_PER_TURN cards each turn (until hand is full)
-CONFIG.CARD_DRAW_PER_TURN = 1;
+CONFIG.CARD_DRAW_PER_TURN = 2;
 // max number of cards a player may replace per turn
-CONFIG.MAX_REPLACE_PER_TURN = 1;
-// time in seconds to show a tip
+CONFIG.MAX_REPLACE_PER_TURN = 1;// time in seconds to show a tip
 CONFIG.GAME_TIP_DURATION = 30;
 // max number of emotes to show per page of emotes panel
 CONFIG.MAX_EMOTES_PER_PAGE = 12;

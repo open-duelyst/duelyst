@@ -126,7 +126,7 @@ class CardFactory_CoreSet_Faction6
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.Warbird}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Warbird)
 
     if (identifier == Cards.Faction6.AltGeneral)
       card = new Unit(gameSession)
@@ -170,7 +170,7 @@ class CardFactory_CoreSet_Faction6
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.KineticSurge}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was KineticSurge)
 
     if (identifier == Cards.Faction6.ThirdGeneral)
       card = new Unit(gameSession)
@@ -215,7 +215,7 @@ class CardFactory_CoreSet_Faction6
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.StunBBS}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was StunBBS)
       card.addKeywordClassToInclude(ModifierStun)
 
     if (identifier == Cards.Faction6.FenrirWarmaster)
@@ -1033,11 +1033,13 @@ class CardFactory_CoreSet_Faction6
     if (identifier == Cards.Spell.KineticSurge)
       card = new SpellKineticSurge(gameSession)
       card.factionId = Factions.Faction6
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.KineticSurge
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_6_spell_kinetic_surge_name")
       card.setDescription(i18next.t("cards.faction_6_spell_kinetic_surge_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.applyToOwnGeneral = true
       card.spellFilterType = SpellFilterType.None
       attackBuff = Modifier.createContextObjectWithAttributeBuffs(1,1)
@@ -1057,11 +1059,13 @@ class CardFactory_CoreSet_Faction6
     if (identifier == Cards.Spell.Warbird)
       card = new SpellWarbird(gameSession)
       card.factionId = Factions.Faction6
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.Warbird
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_6_spell_warbird_name")
       card.setDescription(i18next.t("cards.faction_6_spell_warbird_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.None
       card.canTargetGeneral = true
       card.damageAmount = 2
@@ -1077,11 +1081,13 @@ class CardFactory_CoreSet_Faction6
     if (identifier == Cards.Spell.StunBBS)
       card = new SpellApplyModifiers(gameSession)
       card.factionId = Factions.Faction6
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.StunBBS
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_6_spell_crystallize_name")
       card.setDescription(i18next.t("cards.faction_6_spell_crystallize_desc"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.EnemyDirect
       card.filterNearGeneral = true
       card.setTargetModifiersContextObjects([ModifierStunnedVanar.createContextObject()])

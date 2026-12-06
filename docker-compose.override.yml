@@ -1,0 +1,40 @@
+services:
+  api:
+    volumes:
+      - ./app/sdk:/duelyst/app/sdk
+      - ./app/data/resources.js:/duelyst/app/data/resources.js
+      - ./local_replays:/duelyst/local_replays
+      - ./scripts:/duelyst/scripts
+      - ./server/ai/decks:/duelyst/server/ai/decks
+      - ./server/routes/matchmaker.coffee:/duelyst/server/routes/matchmaker.coffee
+      - ./app/common/config.js:/duelyst/app/common/config.js
+      - ./app/sdk/modifiers:/duelyst/app/sdk/modifiers
+      - ./app/sdk/cards/factory/coreshatter/neutral.coffee:/duelyst/app/sdk/cards/factory/coreshatter/neutral.coffee
+      - ./app/data/resources.js:/duelyst/app/data/resources.js
+      - ./app/sdk/cards/cardsLookup.coffee:/duelyst/app/sdk/cards/cardsLookup.coffee
+      - ./app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee:/duelyst/app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee
+  sp:
+    volumes:
+      - ./app/sdk:/duelyst/app/sdk
+      - ./app/data/resources.js:/duelyst/app/data/resources.js
+      - ./local_replays:/duelyst/local_replays
+      - ./scripts:/duelyst/scripts
+      - ./server/ai/decks:/duelyst/server/ai/decks
+      - ./app/common/config.js:/duelyst/app/common/config.js
+      - ./app/sdk/modifiers:/duelyst/app/sdk/modifiers
+      - ./app/sdk/cards/factory/coreshatter/neutral.coffee:/duelyst/app/sdk/cards/factory/coreshatter/neutral.coffee
+      - ./app/data/resources.js:/duelyst/app/data/resources.js
+      - ./app/sdk/cards/cardsLookup.coffee:/duelyst/app/sdk/cards/cardsLookup.coffee
+      - ./app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee:/duelyst/app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee
+
+  game:
+    volumes:
+      - ./app/sdk:/duelyst/app/sdk
+      - ./app/data/resources.js:/duelyst/app/data/resources.js
+      - ./app/common/config.js:/duelyst/app/common/config.js
+
+  worker:
+    volumes:
+      - ./app/sdk:/duelyst/app/sdk
+      - ./app/data/resources.js:/duelyst/app/data/resources.js
+      - ./app/common/config.js:/duelyst/app/common/config.js

@@ -1396,6 +1396,7 @@ class _GameSession extends SDKObject
         return 12 - fromTurnNumber
 
   getNumberOfPlayerTurnsUntilPlayerActivatesSignatureCard: (player, ignoreHasSignatureCard=false, fromTurnNumber=@getNumberOfTurns()) ->
+    return 0 unless @isChallenge() # [NO-BBS] no cooldown outside challenges
     hasSignatureCard = !ignoreHasSignatureCard and player.getIsSignatureCardActive()
     if hasSignatureCard
       return 0
@@ -1854,7 +1855,8 @@ class _GameSession extends SDKObject
             if !@_private.hasActivatedSignatureCardForTurn
               @_private.hasActivatedSignatureCardForTurn = true
               currentPlayer = @getCurrentPlayer()
-              if !currentPlayer.getIsSignatureCardActive() and @_getNumberOfTurnsUntilPlayerActivatesSignatureCard(currentPlayer) <= 0
+              # [NO-BBS] no signature card activation outside challenge mode
+              if !@isChallenge() and !currentPlayer.getIsSignatureCardActive() and @_getNumberOfTurnsUntilPlayerActivatesSignatureCard(currentPlayer) <= 0
                 activateSignatureCardAction = @getCurrentPlayer().actionActivateSignatureCard()
                 if activateSignatureCardAction?
                   @executeAction(activateSignatureCardAction)

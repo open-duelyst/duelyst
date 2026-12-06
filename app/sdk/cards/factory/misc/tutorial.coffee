@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -237,8 +238,10 @@ class CardFactory_Tutorial
         damage : RSX.neutralNeedlerHit.name
         death : RSX.neutralNeedlerDeath.name
       )
-      card.atk = 6
-      card.maxHP = 4
+      card.atk = 3
+      card.maxHP = 5
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierTakeDamageBuffAtk2.createContextObject()])
+      card.setDescription("When this takes damage, it gains +2/+0.")
       card.manaCost = 4
       card.rarityId = Rarity.Fixed
 
@@ -266,7 +269,7 @@ class CardFactory_Tutorial
         damage : RSX.neutralGolemRunesandHit.name
         death : RSX.neutralGolemRunesandDeath.name
       )
-      card.atk = 3
+      card.atk = 4
       card.maxHP = 2
       card.manaCost = 2
       card.rarityId = Rarity.Fixed
@@ -326,7 +329,7 @@ class CardFactory_Tutorial
         damage : RSX.neutralGolemBloodshardHit.name
         death : RSX.neutralGolemBloodshardDeath.name
       )
-      card.atk = 4
+      card.atk = 5
       card.maxHP = 3
       card.manaCost = 3
       card.rarityId = Rarity.Fixed

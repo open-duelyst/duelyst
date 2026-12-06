@@ -119,7 +119,7 @@ class CardFactory_CoreSet_Faction3
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.WindShroud}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was WindShroud)
 
     if (identifier == Cards.Faction3.AltGeneral)
       card = new Unit(gameSession)
@@ -163,7 +163,7 @@ class CardFactory_CoreSet_Faction3
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.PsionicStrike}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was PsionicStrike)
 
     if (identifier == Cards.Faction3.ThirdGeneral)
       card = new Unit(gameSession)
@@ -208,7 +208,7 @@ class CardFactory_CoreSet_Faction3
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.DebuffBBS}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was DebuffBBS)
 
     if (identifier == Cards.Faction3.WindShrike)
       card = new Unit(gameSession)
@@ -776,11 +776,13 @@ class CardFactory_CoreSet_Faction3
     if (identifier == Cards.Spell.WindShroud)
       card = new SpellWindShroud(gameSession)
       card.factionId = Factions.Faction3
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.WindShroud
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_3_spell_iron_shroud_name")
       card.setDescription(i18next.t("cards.faction_3_spell_iron_shroud_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.setFXResource(["FX.Cards.Spell.WindShroud"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_starsfury.audio
@@ -793,11 +795,13 @@ class CardFactory_CoreSet_Faction3
     if (identifier == Cards.Spell.PsionicStrike)
       card = new SpellApplyModifiersToGeneral(gameSession)
       card.factionId = Factions.Faction3
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.PsionicStrike
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_3_spell_psionic_strike_name")
       card.setDescription(i18next.t("cards.faction_3_spell_psionic_strike_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.None
       card.applyToOwnGeneral = true
       buffContextObject = ModifierDoubleDamageToMinions.createContextObject()
@@ -817,12 +821,14 @@ class CardFactory_CoreSet_Faction3
     if (identifier == Cards.Spell.DebuffBBS)
       card = new SpellApplyModifiers(gameSession)
       card.factionId = Factions.Faction3
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.DebuffBBS
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.spellFilterType = SpellFilterType.EnemyDirect
       card.name = i18next.t("cards.faction_3_spell_decension_name")
       card.setDescription(i18next.t("cards.faction_3_spell_decension_desc"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.canTargetGeneral = false
       statModifierContextObject = Modifier.createContextObjectWithAttributeBuffs(-2,0)
       statModifierContextObject.appliedName = i18next.t("cards.faction_3_spell_decension_name")

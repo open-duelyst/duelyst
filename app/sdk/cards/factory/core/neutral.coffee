@@ -1,3 +1,6 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
+ModifierProvoke = require 'app/sdk/modifiers/modifierProvoke'
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -26,6 +29,7 @@ ModifierRanged = require 'app/sdk/modifiers/modifierRanged'
 ModifierImmuneToDamageByGeneral = require 'app/sdk/modifiers/modifierImmuneToDamageByGeneral'
 ModifierFirstBlood = require 'app/sdk/modifiers/modifierFirstBlood'
 ModifierProvoke = require 'app/sdk/modifiers/modifierProvoke'
+ModifierVeil = require 'app/sdk/modifiers/modifierVeil'
 ModifierAirdrop = require 'app/sdk/modifiers/modifierAirdrop'
 ModifierFrenzy = require 'app/sdk/modifiers/modifierFrenzy'
 ModifierOpeningGambit = require 'app/sdk/modifiers/modifierOpeningGambit'
@@ -410,7 +414,7 @@ class CardFactory_CoreSet_Neutral
       card.factionId = Factions.Neutral
       card.raceId = Races.Arcanyst
       card.name = i18next.t("cards.neutral_alucin_loremaster_name")
-      card.setDescription(i18next.t("cards.neutral_alcuin_loremaster_desc"))
+      card.setDescription("Opening Gambit: Put a copy of the most recently played spell into your action bar.")
       card.setFXResource(["FX.Cards.Neutral.AlcuinLoremaster"])
       card.setBoundingBoxWidth(60)
       card.setBoundingBoxHeight(90)
@@ -690,7 +694,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_whistling_blade_name")
-      card.setDescription(i18next.t("cards.neutral_whistling_blade_desc"))
+      card.setDescription("Veil, Provoke")
       card.setFXResource(["FX.Cards.Neutral.WhistlingBlade"])
       card.setBoundingBoxWidth(90)
       card.setBoundingBoxHeight(100)
@@ -712,11 +716,11 @@ class CardFactory_CoreSet_Neutral
         damage : RSX.neutralWhistlingBladeHit.name
         death : RSX.neutralWhistlingBladeDeath.name
       )
-      card.atk = 2
-      card.maxHP = 15
+      card.atk = 4
+      card.maxHP = 9
       card.manaCost = 7
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierProvoke.createContextObject()])
+      card.setInherentModifiersContextObjects([ModifierProvoke.createContextObject(), ModifierVeil.createContextObject()])
 
     if (identifier == Cards.Neutral.BluetipScorpion)
       card = new Unit(gameSession)
@@ -742,7 +746,7 @@ class CardFactory_CoreSet_Neutral
         damage : RSX.neutralBluetipScorpionHit.name
         death : RSX.neutralBluetipScorpionDeath.name
       )
-      card.atk = 3
+      card.atk = 4
       card.maxHP = 1
       card.manaCost = 2
       card.rarityId = Rarity.Common
@@ -1182,7 +1186,7 @@ class CardFactory_CoreSet_Neutral
       card.factionId = Factions.Neutral
       card.raceId = Races.Mech
       card.name = i18next.t("cards.neutral_chassis_of_mechaz0r_name")
-      card.setDescription(i18next.t("cards.neutral_chassis_of_mechaz0r_desc"))
+      card.setDescription("Veil")
       card.setFXResource(["FX.Cards.Neutral.Mechaz0rChassis"])
       card.setBoundingBoxWidth(85)
       card.setBoundingBoxHeight(85)
@@ -1204,12 +1208,12 @@ class CardFactory_CoreSet_Neutral
         damage : RSX.neutralMechaz0rChassisHit.name
         death : RSX.neutralMechaz0rChassisDeath.name
       )
-      card.atk = 2
+      card.atk = 5
       card.maxHP = 4
       card.manaCost = 4
       card.rarityId = Rarity.Epic
       card.setInherentModifiersContextObjects([
-        ModifierForcefield.createContextObject(),
+        ModifierVeil.createContextObject(),
         ModifierOpeningGambitApplyMechazorPlayerModifiers.createContextObject()
       ])
       card.addKeywordClassToInclude(PlayerModifierMechazorBuildProgress)
@@ -1354,7 +1358,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_storm_aratha_name")
-      card.setDescription(i18next.t("cards.neutral_storm_aratha_desc"))
+      card.setDescription("When this attacks an enemy, deal 3 damage to enemies nearby that enemy.")
       card.setFXResource(["FX.Cards.Neutral.LightningBeetle"])
       card.setBoundingBoxWidth(85)
       card.setBoundingBoxHeight(65)
@@ -1380,13 +1384,13 @@ class CardFactory_CoreSet_Neutral
       card.maxHP = 5
       card.manaCost = 6
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierFlying.createContextObject()])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierAttackSplash3.createContextObject()])
 
     if (identifier == Cards.Neutral.PhaseHound)
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_blaze_hound_name")
-      card.setDescription(i18next.t("cards.neutral_blaze_hound_desc"))
+      card.setDescription("This card costs 1 less to play if the enemy General took damage this turn.")
       card.setFXResource(["FX.Cards.Neutral.PhaseHound"])
       card.setBaseSoundResource(
         apply : RSX.sfx_unit_deploy_1.audio
@@ -1408,16 +1412,16 @@ class CardFactory_CoreSet_Neutral
       )
       card.atk = 4
       card.maxHP = 3
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierCostLessIfEnemyGeneralDamaged.createContextObject()])
       card.manaCost = 3
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierOpeningGambitDrawCardBothPlayers.createContextObject()])
-
+      
     if (identifier == Cards.Neutral.BlackSandBurrower)
       card = new Unit(gameSession)
       card.setIsLegacy(true)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_sand_burrower_name")
-      card.setDescription(i18next.t("cards.neutral_sand_burrower_desc"))
+      card.setDescription("This cannot be attacked while at full Health.")
       card.setFXResource(["FX.Cards.Neutral.BlackSandBurrower"])
       card.setBaseSoundResource(
         apply : RSX.sfx_unit_deploy_2.audio
@@ -1437,11 +1441,11 @@ class CardFactory_CoreSet_Neutral
         damage : RSX.neutralBlackSandBurrowerHit.name
         death : RSX.neutralBlackSandBurrowerDeath.name
       )
-      card.atk = 2
-      card.maxHP = 4
+      card.atk = 3
+      card.maxHP = 3
       card.manaCost = 3
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierSurviveDamageWatchReturnToHand.createContextObject()])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierUntargetableAtFullHP.createContextObject()])
 
     if (identifier == Cards.Neutral.MiniJax)
       card = new Unit(gameSession)
@@ -1673,7 +1677,7 @@ class CardFactory_CoreSet_Neutral
         death : RSX.neutralTwilightMageDeath.name
       )
       card.atk = 3
-      card.maxHP = 6
+      card.maxHP = 7
       card.manaCost = 5
       card.setInherentModifiersContextObjects([ModifierOpeningGambitRetrieveRandomSpell.createContextObject()])
       card.rarityId = Rarity.Epic
@@ -1682,7 +1686,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_primus_fist_name")
-      card.setDescription(i18next.t("cards.neutral_primus_fist_desc"))
+      card.setDescription("Opening Gambit: Give nearby allied minions +1/+0.")
       card.setFXResource([ "FX.Cards.Neutral.PrimusFist"])
       card.setBoundingBoxWidth(55)
       card.setBoundingBoxHeight(75)
@@ -1706,24 +1710,14 @@ class CardFactory_CoreSet_Neutral
       )
       card.atk = 2
       card.maxHP = 3
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierOGBuffNearbyAlliesAtk1.createContextObject()])
       card.manaCost = 2
       card.rarityId = Rarity.Common
       card.addKeywordClassToInclude(ModifierOpeningGambit)
       statContextObject = Modifier.createContextObjectWithAttributeBuffs(2,0)
       statContextObject.appliedName = i18next.t("modifiers.neutral_primus_fist_modifier_2")
       statContextObject.durationEndTurn = 1
-      card.setFollowups([
-        {
-          id: Cards.Spell.ApplyModifiers
-          spellFilterType: SpellFilterType.AllyDirect
-          targetModifiersContextObjects: [
-            statContextObject
-          ]
-          _private: {
-            followupSourcePattern: CONFIG.PATTERN_3x3
-          }
-        }
-      ])
+      
 
     if (identifier == Cards.Neutral.GolemMetallurgist)
       card = new Unit(gameSession)
@@ -1909,7 +1903,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_sarlac_the_eternal_name")
-      card.setDescription(i18next.t("cards.neutral_sarlac_the_eternal_desc"))
+      card.setDescription("Dying Wish: Summon a copy of this behind your General.")
       card.setFXResource(["FX.Cards.Neutral.SarlacTheEternal"])
       card.setBoundingBoxWidth(60)
       card.setBoundingBoxHeight(75)
@@ -1933,9 +1927,9 @@ class CardFactory_CoreSet_Neutral
       )
       card.atk = 1
       card.maxHP = 1
-      card.manaCost = 3
+      card.manaCost = 2
       card.rarityId = Rarity.Legendary
-      card.setInherentModifiersContextObjects([ModifierDyingWishReSpawnEntityAnywhere.createContextObject()])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierDyingWishSpawnBehindGeneral.createContextObject()])
 
     if (identifier == Cards.Neutral.DarkNemesis)
       card = new Unit(gameSession)
@@ -2238,7 +2232,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_sworn_defender_name")
-      card.setDescription(i18next.t("cards.neutral_sworn_defender_desc"))
+      card.setDescription("Provoke. Opening Gambit: This gains +0/+1 for each nearby enemy.")
       card.setFXResource(["FX.Cards.Neutral.SwornDefender"])
       card.setBoundingBoxWidth(70)
       card.setBoundingBoxHeight(85)
@@ -2261,10 +2255,10 @@ class CardFactory_CoreSet_Neutral
         death : RSX.neutralSwornDefenderDeath.name
       )
       card.atk = 4
-      card.maxHP = 7
+      card.maxHP = 5
       card.manaCost = 5
       card.rarityId = Rarity.Epic
-      card.setInherentModifiersContextObjects([ModifierMyGeneralDamagedWatchHealSelf.createContextObject()])
+      card.setInherentModifiersContextObjects([ModifierProvoke.createContextObject(), CustomPatch.ModifierOGHealthPerNearbyEnemy.createContextObject()])
 
     if (identifier == Cards.Neutral.RedSynja)
       card = new Unit(gameSession)
@@ -2362,7 +2356,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_artifact_hunter_name")
-      card.setDescription(i18next.t("cards.neutral_artifact_hunter_desc"))
+      card.setDescription("Opening Gambit: Draw an artifact.")
       card.setFXResource(["FX.Cards.Neutral.ArtifactHunter"])
       card.setBaseSoundResource(
         apply : RSX.sfx_ui_booster_packexplode.audio
@@ -2383,7 +2377,7 @@ class CardFactory_CoreSet_Neutral
         death : RSX.neutralWindstopperDeath.name
       )
       card.atk = 3
-      card.maxHP = 4
+      card.maxHP = 5
       card.manaCost = 4
       card.rarityId = Rarity.Epic
       card.setInherentModifiersContextObjects([ ModifierOpeningGambitDrawArtifactFromDeck.createContextObject() ])
@@ -2849,7 +2843,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_maw_name")
-      card.setDescription(i18next.t("cards.neutral_maw_desc"))
+      card.setDescription("Opening Gambit: Deal 2 damage to a nearby ally to gain +2/+0.")
       card.setFXResource(["FX.Cards.Neutral.Maw"])
       card.setBoundingBoxWidth(55)
       card.setBoundingBoxHeight(30)
@@ -2872,27 +2866,18 @@ class CardFactory_CoreSet_Neutral
         death : RSX.neutralMawDeath.name
       )
       card.atk = 2
-      card.maxHP = 2
-      card.manaCost = 2
+      card.maxHP = 1
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierOGDamageNearbyAllyForAtk2.createContextObject()])
+      card.manaCost = 1
       card.rarityId = Rarity.Common
       card.addKeywordClassToInclude(ModifierOpeningGambit)
-      card.setFollowups([
-        {
-          id: Cards.Spell.FollowupDamage
-          spellFilterType: SpellFilterType.EnemyDirect
-          damageAmount: 2
-          _private: {
-            followupSourcePattern: CONFIG.PATTERN_3x3
-            fxResource: ["FX.Cards.Spell.FollowupDamageDevour"]
-          }
-        }
-      ])
+      
 
     if (identifier == Cards.Neutral.DeathBlighter)
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_deathblighter_name")
-      card.setDescription(i18next.t("cards.neutral_deathblighter_desc"))
+      card.setDescription("Prevent all healing.")
       card.setFXResource(["FX.Cards.Neutral.DeathBlighter"])
       card.setBoundingBoxWidth(105)
       card.setBoundingBoxHeight(75)
@@ -2914,11 +2899,11 @@ class CardFactory_CoreSet_Neutral
         damage : RSX.neutralDeathblighterHit.name
         death : RSX.neutralDeathblighterDeath.name
       )
-      card.atk = 3
-      card.maxHP = 4
+      card.atk = 6
+      card.maxHP = 8
       card.manaCost = 6
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierOpeningGambitDamageNearbyMinions.createContextObject(3, false)])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierPreventAllHealing.createContextObject()])
 
     if (identifier == Cards.Neutral.HealingMystic)
       card = new Unit(gameSession)
@@ -2993,7 +2978,7 @@ class CardFactory_CoreSet_Neutral
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_ash_mephytt_name")
-      card.setDescription(i18next.t("cards.neutral_ash_mephytt_desc"))
+      card.setDescription("Airdrop. This has +1/+0 for each nearby ally.")
       card.setFXResource(["FX.Cards.Neutral.AshMephyt"])
       card.setBaseSoundResource(
         apply : RSX.sfx_unit_deploy_3.audio
@@ -3013,11 +2998,11 @@ class CardFactory_CoreSet_Neutral
         damage : RSX.neutralAshMephytHit.name
         death : RSX.neutralAshMephytDeath.name
       )
-      card.setInherentModifiersContextObjects([ModifierOpeningGambitSpawnCopiesOfEntityAnywhere.createContextObject("two copies of this minion", 2)])
-      card.atk = 2
-      card.maxHP = 3
+      card.setInherentModifiersContextObjects([ModifierAirdrop.createContextObject(), CustomPatch.ModifierAuraAtkPerNearbyAlly.createContextObject()])
+      card.atk = 3
+      card.maxHP = 4
       card.manaCost = 5
-      card.rarityId = Rarity.Common
+      card.rarityId = Rarity.Rare
 
     if (identifier == Cards.Neutral.FirstSwordofAkrane)
       card = new Unit(gameSession)
@@ -3080,7 +3065,7 @@ class CardFactory_CoreSet_Neutral
       )
       attackBuff = ModifierOpeningGambitBuffSelfByOpponentHandCount.createContextObject(1,1)
       card.setInherentModifiersContextObjects([ attackBuff  ])
-      card.atk = 2
+      card.atk = 3
       card.maxHP = 3
       card.manaCost = 5
       card.rarityId = Rarity.Common

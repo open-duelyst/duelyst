@@ -48,7 +48,6 @@ class CardFactory_BloodstormSet_Neutral
       card.setCardSetId(CardSet.CombinedUnlockables)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_cryptographer_name")
-      card.setDescription(i18next.t("cards.neutral_cryptographer_desc"))
       card.setFXResource(["FX.Cards.Neutral.AlcuinLoremaster"])
       card.setBoundingBoxWidth(60)
       card.setBoundingBoxHeight(90)
@@ -71,9 +70,8 @@ class CardFactory_BloodstormSet_Neutral
         death : RSX.neutralCryptographerDeath.name
       )
       card.atk = 2
-      card.maxHP = 2
+      card.maxHP = 2 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 2
-      card.setInherentModifiersContextObjects([ModifierOpeningGambitRefreshSignatureCard.createContextObject()])
       card.rarityId = Rarity.Common
 
     if (identifier == Cards.Neutral.Sanguinar)
@@ -81,7 +79,6 @@ class CardFactory_BloodstormSet_Neutral
       card.setCardSetId(CardSet.CombinedUnlockables)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_sanguinar_name")
-      card.setDescription(i18next.t("cards.neutral_sanguinar_desc"))
       card.setFXResource(["FX.Cards.Neutral.Necroseer"])
       card.setBaseSoundResource(
         apply : RSX.sfx_unit_deploy.audio
@@ -102,7 +99,7 @@ class CardFactory_BloodstormSet_Neutral
         death : RSX.neutralSanguinarDeath.name
       )
       card.atk = 5
-      card.maxHP = 4
+      card.maxHP = 4 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 4
       card.rarityId = Rarity.Rare
       # contextObject = PlayerModifierManaModifier.createCostChangeContextObject(-1, CardType.Spell)
@@ -119,9 +116,6 @@ class CardFactory_BloodstormSet_Neutral
       customContextObject.activeOnBoard = true
       customContextObject.auraIncludeHand = false
       customContextObject.auraIncludeSignatureCards = true
-      card.setInherentModifiersContextObjects([
-        ModifierCardControlledPlayerModifiers.createContextObjectOnBoardToTargetOwnPlayer([customContextObject], "Your Bloodbound Spell costs 0")
-      ])
 
     if (identifier == Cards.Neutral.Meltdown)
       card = new Unit(gameSession)

@@ -1,3 +1,7 @@
+ModifierCardControlledPlayerModifiers = require 'app/sdk/modifiers/modifierCardControlledPlayerModifiers'
+PlayerModifierSpellDamageModifier = require 'app/sdk/playerModifiers/playerModifierSpellDamageModifier'
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
+ModifierProvoke = require 'app/sdk/modifiers/modifierProvoke'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -270,7 +274,7 @@ class CardFactory_ShimzarSet_Neutral
       card.factionId = Factions.Neutral
       card.setIsHiddenInCollection(false)
       card.name = i18next.t("cards.neutral_ion_name")
-      card.setDescription(i18next.t("cards.neutral_ion_desc"))
+      card.setDescription("Spells you play that deal damage deal +1 damage.")
       card.raceId = Races.BattlePet
       card.setFXResource(["FX.Cards.Neutral.PandoraMinionZap"])
       card.setBaseSoundResource(
@@ -291,11 +295,11 @@ class CardFactory_ShimzarSet_Neutral
         damage : RSX.neutralIonHit.name
         death : RSX.neutralIonDeath.name
       )
-      card.atk = 2
+      card.atk = 3
       card.maxHP = 3
       card.manaCost = 3
       card.rarityId = Rarity.Rare
-      card.setInherentModifiersContextObjects([ModifierBattlePet.createContextObject(), ModifierDoubleDamageToGenerals.createContextObject(), ModifierRanged.createContextObject()])
+      card.setInherentModifiersContextObjects([ModifierCardControlledPlayerModifiers.createContextObjectOnBoardToTargetOwnPlayer([PlayerModifierSpellDamageModifier.createContextObject(1)], "Spells you play that deal damage deal +1 damage.")])
 
     if (identifier == Cards.Neutral.Hydrax)
       card = new Unit(gameSession)
@@ -426,7 +430,7 @@ class CardFactory_ShimzarSet_Neutral
       card.setCardSetId(CardSet.Shimzar)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_golden_mantella_name")
-      card.setDescription(i18next.t("cards.neutral_golden_mantella_desc"))
+      card.setDescription("Provoke. When a minion damages this, destroy that minion.")
       card.setFXResource(["FX.Cards.Neutral.GoldenJusticar"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_diretidefrenzy.audio
@@ -446,11 +450,11 @@ class CardFactory_ShimzarSet_Neutral
         damage : RSX.neutralGoldenMantellaHit.name
         death : RSX.neutralGoldenMantellaDeath.name
       )
-      card.atk = 4
-      card.maxHP = 2
+      card.atk = 0
+      card.maxHP = 5
       card.manaCost = 3
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierOpeningGambitDrawRandomBattlePet.createContextObject()])
+      card.setInherentModifiersContextObjects([ModifierProvoke.createContextObject(), CustomPatch.ModifierTakeDamageDestroyMinion.createContextObject()])
       card.addKeywordClassToInclude(ModifierTokenCreator)
 
     if (identifier == Cards.Neutral.Gnasher)

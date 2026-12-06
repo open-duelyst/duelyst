@@ -69,10 +69,10 @@ class NetworkManager
 
       # Determine which WebSocket port to use.
       # SP modes use port 8000; MP modes use port 8001.
-      port = if GameType.isSinglePlayerGameType(gameType) then 8000 else 8001
+      port = 8000
 
       # Format the WebSocket URL.
-      websocketUrl = "#{protocol}://#{host}:#{port}"
+      websocketUrl = if host.indexOf("-3000.app.github.dev") != -1 then "wss://#{host.replace("-3000.app.github.dev", "-#{port}.app.github.dev")}" else "#{protocol}://#{host}:#{port}"
       Logger.module("SDK").warn "NetworkManager: connecting to game server #{websocketUrl}"
 
       # connect using socket.io manager

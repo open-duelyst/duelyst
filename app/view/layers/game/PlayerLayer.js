@@ -258,6 +258,11 @@ const PlayerLayer = BaseLayer.extend({
       currentCard = sdkPlayer.getCurrentSignatureCard();
     }
 
+    // [NO-BBS-UI] hide the slot node outside challenge mode (and never touch it there)
+    if (!SDK.GameSession.getInstance().isChallenge()) {
+      this._signatureCardNode.setVisible(false);
+      return;
+    }
     if (this._canShowSignatureCardNode && !this._signatureCardNode.getIsDisabled() && (currentCard != null || referenceCard != null)) {
       this._signatureCardNode.setVisible(true);
       this._signatureCardNode.setSdkCard(currentCard || referenceCard);
@@ -272,7 +277,9 @@ const PlayerLayer = BaseLayer.extend({
    */
   bindAndResetSignatureCard(duration) {
     this.bindSignatureCard();
-    this._signatureCardNode.resetCooldown(duration);
+    if (this._signatureCardNode.getSdkCard() != null) {
+      this._signatureCardNode.resetCooldown(duration);
+    }
   },
 
   /** *

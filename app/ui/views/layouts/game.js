@@ -233,7 +233,8 @@ var GameLayout = Backbone.Marionette.LayoutView.extend({
       if (!NewPlayerManager.getInstance().getHasSeenBloodbornSpellInfo()) {
         var myPlayerLayer = gameLayer.getMyPlayerLayer();
         var mySignatureCardNode = myPlayerLayer.getSignatureCardNode();
-        if (!mySignatureCardNode.getIsDisabled()) {
+        // [NO-BBS] Bloodbound tooltip is challenge-only now
+        if (!mySignatureCardNode.getIsDisabled() && SDK.GameSession.getInstance().isChallenge()) {
           // flag as having seen tip
           NewPlayerManager.getInstance().setHasSeenBloodbornSpellInfo();
 

@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -112,7 +113,7 @@ class CardFactory_Monthly_M4_Replace
       card.factionId = Factions.Neutral
       card.setAvailableAt(1454284800000)
       card.name = i18next.t("cards.neutral_astral_crusader_name")
-      card.setDescription(i18next.t("cards.neutral_astral_crusader_desc"))
+      card.setDescription("At the start of each turn, switch the positions of both Generals.")
       card.setFXResource(["FX.Cards.Neutral.AstralCrusader"])
       card.setBoundingBoxWidth(60)
       card.setBoundingBoxHeight(95)
@@ -134,9 +135,9 @@ class CardFactory_Monthly_M4_Replace
         damage : RSX.neutralAstralCrusaderHit.name
         death : RSX.neutralAstralCrusaderDeath.name
       )
-      card.setInherentModifiersContextObjects([ModifierBuffSelfOnReplace.createContextObject(3,3,-3,"it costs 3 less and gains +3/+3")])
-      card.atk = 7
-      card.maxHP = 6
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierStartTurnSwapGenerals.createContextObject()])
+      card.atk = 6
+      card.maxHP = 12
       card.manaCost = 7
       card.rarityId = Rarity.Legendary
 
@@ -145,7 +146,7 @@ class CardFactory_Monthly_M4_Replace
       card.factionId = Factions.Neutral
       card.setAvailableAt(1454284800000)
       card.name = i18next.t("cards.neutral_dreamgazer_name")
-      card.setDescription(i18next.t("cards.neutral_dreamgazer_desc"))
+      card.setDescription("When you replace this card, summon it on the space directly behind your General and deal 2 damage to your General.")
       card.setFXResource(["FX.Cards.Neutral.Dreamgazer"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_ghostlightning.audio
@@ -165,10 +166,10 @@ class CardFactory_Monthly_M4_Replace
         damage : RSX.neutralDreamgazerHit.name
         death : RSX.neutralDreamgazerDeath.name
       )
-      card.setInherentModifiersContextObjects([ModifierSummonSelfOnReplace.createContextObject()])
-      card.atk = 1
-      card.maxHP = 1
-      card.manaCost = 1
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierReplaceSummonBehindGeneral.createContextObject()])
+      card.atk = 2
+      card.maxHP = 2
+      card.manaCost = 2
       card.rarityId = Rarity.Epic
 
     return card

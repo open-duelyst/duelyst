@@ -1,3 +1,4 @@
+fs = require 'fs'
 express = require 'express'
 request = require 'superagent'
 moment = require 'moment'
@@ -185,14 +186,13 @@ router.get "/watchable/:division_name", (req, res, next) ->
             gameDataUrl = "https://s3.#{awsRegion}.amazonaws.com/#{awsReplaysBucket}/#{config.get('env')}/#{gameRow.id}.json"
             Logger.module("API").debug "downloading game #{gameRow.id} replay data from #{gameDataUrl}"
             return new Promise((resolve,reject)->
+              localPath = "/duelyst/local_replays/#{gameRow.id}.json"
+              if fs.existsSync(localPath)
+                return resolve(fs.readFileSync(localPath, "utf8"))
               request.get(gameDataUrl).end (err, res) ->
                 if res? && res.status >= 400
-                  # Network failure, we should probably return a more intuitive error object
-                  Logger.module("API").error "ERROR! Failed to connect to games data: #{res.status} ".red
                   return reject(new Error("Failed to connect to games data."))
                 else if err
-                  # Internal failure
-                  Logger.module("API").error "ERROR! _retrieveGameSessionData() failed: #{err.message} ".red
                   return reject(err)
                 else
                   return resolve(res.text)
@@ -255,29 +255,18 @@ router.get "/watchable/:division_name/:game_id/replay_data", (req, res, next) ->
       mouseUIDataUrl = "https://s3.#{awsRegion}.amazonaws.com/#{awsReplaysBucket}/#{config.get('env')}/ui_events/#{game_id}.json"
       Logger.module("API").debug "starting download of game #{game_id} replay data from #{gameDataUrl}"
       downloadGameSessionDataAsync = new Promise (resolve,reject)->
+        localPath = "/duelyst/local_replays/#{game_id}.json"
+        if fs.existsSync(localPath)
+          return resolve(fs.readFileSync(localPath, "utf8"))
         request.get(gameDataUrl).end (err, res) ->
-          if res? && res.status >= 400
-            # Network failure, we should probably return a more intuitive error object
-            Logger.module("API").error "ERROR! Failed to connect to games data: #{res.status} ".red
+          if err or (res? && res.status >= 400)
             return reject(new Error("Failed to connect to games data."))
-          else if err
-            # Internal failure
-            Logger.module("API").error "ERROR! _retrieveGameSessionData() failed: #{err.message} ".red
-            return reject(err)
-          else
-            return resolve(res.text)
+          return resolve(res.text)
       downloadMouseUIDataAsync = new Promise (resolve,reject)->
-        request.get(mouseUIDataUrl).end (err, res) ->
-          if res? && res.status >= 400
-            # Network failure, we should probably return a more intuitive error object
-            Logger.module("API").error "ERROR! Failed to connect to ui event data: #{res.status} ".red
-            return reject(new Error("Failed to connect to ui event data."))
-          else if err
-            # Internal failure
-            Logger.module("API").error "ERROR! _retrieveGameUIEventData() failed: #{err.message} ".red
-            return reject(err)
-          else
-            return resolve(res.text)
+        localUiPath = "/duelyst/local_replays/#{game_id}_ui.json"
+        if fs.existsSync(localUiPath)
+          return resolve(fs.readFileSync(localUiPath, "utf8"))
+        return resolve("[]")
       return Promise.all([
         downloadGameSessionDataAsync,
         downloadMouseUIDataAsync

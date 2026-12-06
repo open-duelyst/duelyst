@@ -129,15 +129,10 @@ class CardFactory_CoreshatterSet_Faction6
       card.setCardSetId(CardSet.Coreshatter)
       card.factionId = Factions.Faction6
       card.name = "Cloudcaller"
-      card.setDescription("Opening Gambit: Your Bloodbound Spell refreshes and is Lesser Waterball this turn.")
       card.atk = 4
-      card.maxHP = 5
+      card.maxHP = 5 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 5
       card.rarityId = Rarity.Legendary
-      card.setInherentModifiersContextObjects([
-        ModifierOpeningGambitRefreshSignatureCard.createContextObject()
-        ModifierOpeningGambitChangeSignatureCardForThisTurn.createContextObject({id: Cards.Spell.SnowballBBS})
-      ])
       card.setFXResource(["FX.Cards.Neutral.ZenRui"])
       card.setBoundingBoxWidth(70)
       card.setBoundingBoxHeight(90)

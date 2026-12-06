@@ -123,6 +123,7 @@ GameSetup.addGeneral = (gameSession, player, general, generalX, generalY) ->
 
   # add signature card
   signatureCardData = player.getSignatureCardData()
+  signatureCardData = null unless gameSession.isChallenge() # [NO-BBS] no slot outside challenges
   if signatureCardData?
     signatureCard = gameSession.getExistingCardFromIndexOrCreateCardFromData(signatureCardData)
     if signatureCard?

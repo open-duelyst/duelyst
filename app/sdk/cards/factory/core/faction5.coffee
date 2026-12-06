@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -124,7 +125,7 @@ class CardFactory_CoreSet_Faction5
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.Overload}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Overload)
 
     if (identifier == Cards.Faction5.AltGeneral)
       card = new Unit(gameSession)
@@ -168,7 +169,7 @@ class CardFactory_CoreSet_Faction5
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.SeekingEye}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was SeekingEye)
 
     if (identifier == Cards.Faction5.ThirdGeneral)
       card = new Unit(gameSession)
@@ -213,7 +214,7 @@ class CardFactory_CoreSet_Faction5
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.EggBBS}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was EggBBS)
 
     if (identifier == Cards.Faction5.EarthWalker)
       card = new Unit(gameSession)
@@ -368,8 +369,10 @@ class CardFactory_CoreSet_Faction5
         damage : RSX.f5TankDamage.name
         death : RSX.f5TankDeath.name
       )
-      card.atk = 6
-      card.maxHP = 1
+      card.atk = 4
+      card.maxHP = 4
+      card.setSpeed(1)
+      card.setDescription("This moves 1 less space.")
       card.manaCost = 2
       card.rarityId = Rarity.Fixed
 
@@ -748,11 +751,13 @@ class CardFactory_CoreSet_Faction5
     if (identifier == Cards.Spell.Overload)
       card = new SpellApplyModifiersToGeneral(gameSession)
       card.factionId = Factions.Faction5
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.Overload
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_5_spell_overload_name")
       card.setDescription(i18next.t("cards.faction_5_spell_overload_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.None
       card.applyToOwnGeneral = true
       statContextObject = Modifier.createContextObjectWithAttributeBuffs(1)
@@ -772,11 +777,13 @@ class CardFactory_CoreSet_Faction5
     if (identifier == Cards.Spell.SeekingEye)
       card = new SpellSeekingEye(gameSession)
       card.factionId = Factions.Faction5
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.SeekingEye
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_5_spell_seeking_eye_name")
       card.setDescription(i18next.t("cards.faction_5_spell_seeking_eye_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.setFXResource(["FX.Cards.Spell.SeekingEye"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_nethersummoning.audio
@@ -789,11 +796,13 @@ class CardFactory_CoreSet_Faction5
     if (identifier == Cards.Spell.EggBBS)
       card = new SpellSpawnEntityNearbyGeneral(gameSession)
       card.factionId = Factions.Faction5
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.EggBBS
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_5_spell_propogate_rage_name")
       card.setDescription(i18next.t("cards.faction_5_spell_propogate_rage_desc"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.None
       gibblegupEgg = {id: Cards.Faction5.Egg}
       gibblegupEgg.additionalInherentModifiersContextObjects = [ModifierEgg.createContextObject({id: Cards.Faction5.Gibblegup}, i18next.t("cards.faction_5_unit_ripper_name"))]

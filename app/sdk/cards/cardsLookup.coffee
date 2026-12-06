@@ -623,6 +623,8 @@ class Cards
     Scarzig:             11157
     BigScarzig:          11158
     Hsuku:               11159
+    Emptiness: 11161
+    Xeniel:              11160
   }
 
   @Spell:{

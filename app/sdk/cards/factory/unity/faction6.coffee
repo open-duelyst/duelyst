@@ -158,7 +158,7 @@ class CardFactory_UnitySet_Faction6
       customContextObject = PlayerModifierManaModifierOncePerTurn.createCostChangeContextObject(-5, CardType.Spell)
       customContextObject.activeInHand = customContextObject.activeInDeck = customContextObject.activeInSignatureCards = false
       customContextObject.activeOnBoard = true
-      customContextObject.auraIncludeSignatureCards = true
+      customContextObject.auraIncludeSignatureCards = false # [NO-BBS-SYNERGY] no signature cards
       card.setInherentModifiersContextObjects([
         ModifierCardControlledPlayerModifiers.createContextObjectOnBoardToTargetOwnPlayer([customContextObject], "The first spell you cast each turn costs 5 less.")
       ])

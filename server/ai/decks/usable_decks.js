@@ -11,6 +11,7 @@ const F4 = require('./faction4');
 const F5 = require('./faction5');
 const F6 = require('./faction6');
 const Boss = require('./boss');
+const CustomLadder = require('./custom_ladder_decks');
 
 const UsableDecks = {
   _decksById: {},
@@ -24,7 +25,7 @@ UsableDecks._decksById = _.extend(UsableDecks._decksById, F3.decks);
 UsableDecks._decksById = _.extend(UsableDecks._decksById, F4.decks);
 UsableDecks._decksById = _.extend(UsableDecks._decksById, F5.decks);
 UsableDecks._decksById = _.extend(UsableDecks._decksById, F6.decks);
-UsableDecks._decksById = _.extend(UsableDecks._decksById, Boss.decks);
+UsableDecks._decksById = _.extend(UsableDecks._decksById, Boss.decks, CustomLadder.decks);
 
 // decks by difficulty by faction id
 UsableDecks._decksByDifficultyByFactionId[Factions.Faction1] = F1.deckByDifficulty || {};

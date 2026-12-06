@@ -117,7 +117,7 @@ class CardFactory_CoreSet_Faction1
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.Roar}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Roar)
       card.setDescription(i18next.t("cards.faction_1_unit_argeon_desc"))
 
     if (identifier == Cards.Faction1.AltGeneral)
@@ -161,7 +161,7 @@ class CardFactory_CoreSet_Faction1
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.Afterglow}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Afterglow)
       card.setDescription(i18next.t("cards.faction_1_unit_ziran_desc"))
 
     if (identifier == Cards.Faction1.ThirdGeneral)
@@ -207,7 +207,7 @@ class CardFactory_CoreSet_Faction1
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.KingsGuardBBS}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was KingsGuardBBS)
       card.addKeywordClassToInclude(ModifierBanding)
       card.addKeywordClassToInclude(ModifierProvoke)
 
@@ -688,13 +688,15 @@ class CardFactory_CoreSet_Faction1
     if (identifier == Cards.Spell.Roar)
       card = new SpellApplyModifiers(gameSession)
       card.factionId = Factions.Faction1
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.Roar
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_1_spell_roar_name")
       card.setDescription(i18next.t("cards.faction_1_spell_roar_description"))
       card.spellFilterType = SpellFilterType.AllyDirect
       card.filterNearGeneral = true
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       buffContextObject = Modifier.createContextObjectWithAttributeBuffs(2)
       buffContextObject.appliedName = i18next.t("modifiers.faction_1_spell_roar_1")
       card.setTargetModifiersContextObjects([
@@ -712,11 +714,13 @@ class CardFactory_CoreSet_Faction1
     if (identifier == Cards.Spell.Afterglow)
       card = new SpellHeal(gameSession)
       card.factionId = Factions.Faction1
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.Afterglow
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_1_spell_afterglow_name")
       card.setDescription(i18next.t("cards.faction_1_spell_afterglow_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.healModifier = 3
       card.spellFilterType = SpellFilterType.NeutralDirect
       card.setFXResource(["FX.Cards.Spell.Afterglow"])
@@ -731,11 +735,13 @@ class CardFactory_CoreSet_Faction1
     if (identifier == Cards.Spell.KingsGuardBBS)
       card = new SpellSpawnEntityInFrontOfGeneral(gameSession)
       card.factionId = Factions.Faction1
-      card.setIsHiddenInCollection(true)
-      card.id = Cards.Spell.GuardBBS
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
+      card.id = Cards.Spell.KingsGuardBBS
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_1_spell_conscript_name")
       card.setDescription(i18next.t("cards.faction_1_spell_conscript_desc"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.None
       card.cardDataOrIndexToSpawn = {id: Cards.Faction1.KingsGuard}
       card.spawnSilently = false

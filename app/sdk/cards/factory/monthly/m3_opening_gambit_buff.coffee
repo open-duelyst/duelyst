@@ -20,6 +20,7 @@ Rarity = require 'app/sdk/cards/rarityLookup'
 Unit = require 'app/sdk/entities/unit'
 
 Modifier = require 'app/sdk/modifiers/modifier'
+ModifierEndTurnWatchApplyModifiers = require 'app/sdk/modifiers/modifierEndTurnWatchApplyModifiers'
 ModifierOpeningGambit = require 'app/sdk/modifiers/modifierOpeningGambit'
 ModifierOpeningGambitApplyPlayerModifiers = require 'app/sdk/modifiers/modifierOpeningGambitApplyPlayerModifiers'
 ModifierOpeningGambitApplyModifiersRandomly = require 'app/sdk/modifiers/modifierOpeningGambitApplyModifiersRandomly'
@@ -47,7 +48,7 @@ class CardFactory_Monthly_M3_OpeningGambitBuff
       card.factionId = Factions.Neutral
       card.setAvailableAt(1451606400000)
       card.name = i18next.t("cards.neutral_sun_elemental_name")
-      card.setDescription(i18next.t("cards.neutral_sun_elemental_desc"))
+      card.setDescription("At the end of your turn, this gains +2/-1.")
       card.setFXResource(["FX.Cards.Neutral.SunElemental"])
       card.setBoundingBoxWidth(50)
       card.setBoundingBoxHeight(90)
@@ -69,15 +70,15 @@ class CardFactory_Monthly_M3_OpeningGambitBuff
         damage : RSX.neutralSunElementalHit.name
         death : RSX.neutralSunElementalDeath.name
       )
-      card.atk = 3
-      card.maxHP = 3
+      card.atk = 2
+      card.maxHP = 7
       card.manaCost = 4
       card.rarityId = Rarity.Common
-      statContextObject = Modifier.createContextObjectWithAttributeBuffs(0,2)
-      statContextObject.appliedName = i18next.t("modifiers.neutral_sun_elemental_modifier")
+      statContextObject = Modifier.createContextObjectWithAttributeBuffs(2, -1)
+      statContextObject.appliedName = "Solar Flare"
       card.setInherentModifiersContextObjects([
-        ModifierOpeningGambitApplyModifiersRandomly.createContextObject([statContextObject],
-          false, false, true, false, false, CONFIG.WHOLE_BOARD_RADIUS, 2, "Give two random friendly minions +2 Health")
+        ModifierEndTurnWatchApplyModifiers.createContextObject([statContextObject],
+          true, true, false, 0, false, "this gains +2/-1.")
       ])
 
     if (identifier == Cards.Neutral.ProphetWhitePalm)

@@ -184,7 +184,7 @@ class CardFactory_Monthly_M2_Reactive
       card.factionId = Factions.Neutral
       card.setAvailableAt(1448928000000)
       card.name = i18next.t("cards.neutral_jaxi_name")
-      card.setDescription(i18next.t("cards.neutral_jaxi_desc"))
+      card.setDescription("Dying Wish: Summon a Mini-Jax on this space.")
       card.setFXResource(["FX.Cards.Neutral.Jaxi"])
       card.setBaseSoundResource(
         apply : RSX.sfx_neutral_sai_hit.audio
@@ -204,7 +204,7 @@ class CardFactory_Monthly_M2_Reactive
         damage : RSX.neutralJaxiHit.name
         death : RSX.neutralJaxiDeath.name
       )
-      card.atk = 1
+      card.atk = 3
       card.maxHP = 1
       card.manaCost = 2
       card.rarityId = Rarity.Common

@@ -92,7 +92,6 @@ class CardFactory_BloodstormSet_Faction4
       card.setCardSetId(CardSet.Core)
       card.factionId = Factions.Faction4
       card.name = i18next.t("cards.faction_4_unit_grandmaster_variax_name")
-      card.setDescription(i18next.t("cards.faction_4_unit_grandmaster_variax_desc"))
       card.setBoundingBoxWidth(35)
       card.setBoundingBoxHeight(75)
       card.setFXResource(["FX.Cards.Faction4.SharianShadowdancer"])
@@ -115,13 +114,9 @@ class CardFactory_BloodstormSet_Faction4
         death : RSX.f4GrandmasterVariaxDeath.name
       )
       card.atk = 8
-      card.maxHP = 8
+      card.maxHP = 8 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 8
       card.rarityId = Rarity.Legendary
-      card.setInherentModifiersContextObjects([
-        ModifierOpeningGambitGrandmasterVariax.createContextObject()
-      ])
-      card.addKeywordClassToInclude(ModifierTokenCreator)
 
     if (identifier == Cards.Faction4.Fiend)
       card = new Unit(gameSession)

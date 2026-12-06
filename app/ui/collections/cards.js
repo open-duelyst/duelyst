@@ -300,6 +300,10 @@ var CardsCollection = Backbone.Collection.extend({
         }
       }
 
+      // [BBS-NORMAL] free-cards override: with ALL_CARDS_AVAILABLE every card counts as owned,
+      // so cards that are not in any progression/reward table (e.g. the former
+      // Bloodbound spells) can still be put in a deck
+      if (process.env.ALL_CARDS_AVAILABLE) { inventoryCount = CONFIG.MAX_DECK_DUPLICATES; }
       var isUnlocked;
       var achievementUnlockMessage;
       if (cardModel.get('isUnlockable')) {

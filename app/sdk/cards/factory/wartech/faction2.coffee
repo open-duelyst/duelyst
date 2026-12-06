@@ -115,7 +115,7 @@ class CardFactory_WartechSet_Faction2
       card.rarityId = Rarity.Legendary
       contextObject = PlayerModifierManaModifier.createCostChangeContextObject(-2, CardType.Spell)
       contextObject.activeInHand = contextObject.activeInDeck = contextObject.activeInSignatureCards = false
-      contextObject.activeOnBoard = contextObject.auraIncludeSignatureCards = true
+      contextObject.activeOnBoard = contextObject.auraIncludeSignatureCards = false # [NO-BBS-SYNERGY] no signature cards
       card.setInherentModifiersContextObjects([
         ModifierCardControlledPlayerModifiers.createContextObjectOnBoardToTargetOwnPlayer([contextObject], i18next.t("cards.faction_2_unit_second_sword_sarugi_desc"))
       ])

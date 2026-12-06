@@ -1,6 +1,6 @@
 {
 	"env": "development",
-	"api": "http://localhost:3000",
+	"api": "https://glowing-engine-pjvjjj99j5jqcxxq-3000.app.github.dev",
 	"postgres_connection_string": "postgres://duelyst:duelyst@0.0.0.0:5432/duelyst",
 	"redis": {
 		"host": "localhost",

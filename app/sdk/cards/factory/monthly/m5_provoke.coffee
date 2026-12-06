@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -72,7 +73,7 @@ class CardFactory_Monthly_M5_Provoke
       )
       card.setInherentModifiersContextObjects([ModifierProvoke.createContextObject(), ModifierEndTurnWatchDamageNearbyEnemy.createContextObject(2,false)])
       card.atk = 2
-      card.maxHP = 9
+      card.maxHP = 10
       card.manaCost = 6
       card.rarityId = Rarity.Epic
 
@@ -157,7 +158,7 @@ class CardFactory_Monthly_M5_Provoke
       card.factionId = Factions.Neutral
       card.setAvailableAt(1456790400000)
       card.name = i18next.t("cards.neutral_war_talon_name")
-      card.setDescription(i18next.t("cards.neutral_war_talon_desc"))
+      card.setDescription("When this deals damage while attacking or counterattacking an enemy minion, excess damage is dealt to the enemy General.")
       card.setFXResource(["FX.Cards.Neutral.WarTalon"])
       card.setBoundingBoxWidth(80)
       card.setBoundingBoxHeight(95)
@@ -179,10 +180,10 @@ class CardFactory_Monthly_M5_Provoke
         damage : RSX.neutralWarTalonHit.name
         death : RSX.neutralWarTalonDeath.name
       )
-      card.atk = 4
-      card.maxHP = 9
-      card.manaCost = 7
-      card.setInherentModifiersContextObjects([ModifierProvoke.createContextObject(), ModifierFrenzy.createContextObject()])
+      card.atk = 8
+      card.maxHP = 6
+      card.manaCost = 6
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierOverwhelm.createContextObject()])
       card.rarityId = Rarity.Common
 
     return card

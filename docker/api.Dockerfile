@@ -9,7 +9,7 @@ COPY yarn.lock /duelyst/
 COPY packages /duelyst/packages
 RUN corepack enable
 RUN corepack yarn set version berry
-RUN corepack yarn workspaces focus -A --production && corepack yarn cache clean
+RUN corepack yarn workspaces focus -A --production && (cd /duelyst/node_modules/bcrypt && /duelyst/node_modules/.bin/node-pre-gyp rebuild --build-from-source) && corepack yarn cache clean
 
 COPY version.json /duelyst/
 COPY app/*.coffee /duelyst/app/

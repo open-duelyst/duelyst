@@ -1,3 +1,4 @@
+ModifierFirstBlood = require 'app/sdk/modifiers/modifierFirstBlood'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -66,7 +67,7 @@ class CardFactory_FirstWatchSet_Faction2
       card.setCardSetId(CardSet.FirstWatch)
       card.factionId = Factions.Faction2
       card.name = i18next.t("cards.faction_2_unit_flamewreath_name")
-      card.setDescription(i18next.t("cards.faction_2_unit_flamewreath_desc"))
+      card.setDescription("Rush. After this moves or teleports, deal 1 damage to nearby enemies.")
       card.setFXResource(["FX.Cards.Faction4.DarkSiren"])
       card.setBaseSoundResource(
         apply : RSX.sfx_f4_blacksolus_attack_swing.audio
@@ -87,10 +88,10 @@ class CardFactory_FirstWatchSet_Faction2
         death : RSX.f2FireWyrmDeath.name
       )
       card.atk = 2
-      card.maxHP = 4
+      card.maxHP = 3
       card.manaCost = 4
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ModifierMyMoveWatchAnyReasonDamageNearbyEnemyMinions.createContextObject(2)])
+      card.setInherentModifiersContextObjects([ModifierFirstBlood.createContextObject(), ModifierMyMoveWatchAnyReasonDamageNearbyEnemyMinions.createContextObject(2)])
 
     if (identifier == Cards.Faction2.ScrollBandit)
       card = new Unit(gameSession)

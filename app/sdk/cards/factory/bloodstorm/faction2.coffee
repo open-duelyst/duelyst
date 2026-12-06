@@ -86,7 +86,6 @@ class CardFactory_BloodstormSet_Faction2
       card.setCardSetId(CardSet.CombinedUnlockables)
       card.factionId = Factions.Faction2
       card.name = i18next.t("cards.faction_2_unit_geomancer_name")
-      card.setDescription(i18next.t("cards.faction_2_unit_geomancer_desc"))
       card.setFXResource(["FX.Cards.Faction2.MageOfFourWinds"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_deathstrikeseal.audio
@@ -107,11 +106,8 @@ class CardFactory_BloodstormSet_Faction2
         death : RSX.f2GeomancerDeath.name
       )
       card.atk = 5
-      card.maxHP = 4
+      card.maxHP = 4 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 5
-      card.setInherentModifiersContextObjects([
-        ModifierOpeningGambitChangeSignatureCard.createContextObject({id: Cards.Spell.PhoenixFireBBS}, "Phoenix Fire")
-      ])
       card.rarityId = Rarity.Rare
 
     if (identifier == Cards.Faction2.Whiplash)

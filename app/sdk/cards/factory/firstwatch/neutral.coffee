@@ -1,3 +1,5 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
+ModifierVeil = require 'app/sdk/modifiers/modifierVeil'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -90,9 +92,10 @@ class CardFactory_FirstWatchSet_Neutral
         damage : RSX.neutralGiantCrabHit.name
         death : RSX.neutralGiantCrabDeath.name
       )
-      card.atk = 1
-      card.maxHP = 5
-      card.manaCost = 2
+      card.atk = 0
+      card.maxHP = 6
+      card.setInherentModifiersContextObjects([ModifierVeil.createContextObject(), CustomPatch.ModifierTakeDamageCloneExact.createContextObject()])
+      card.manaCost = 4
       card.rarityId = Rarity.Common
 
     if (identifier == Cards.Neutral.RazorcragGolem)

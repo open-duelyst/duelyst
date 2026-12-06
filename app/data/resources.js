@@ -42,6 +42,57 @@ const _ = require('underscore');
  */
 
 const RSX = {
+  f4EmptinessBreathing: {
+    name: 'f4EmptinessBreathing',
+    framePrefix: 'f4_emptiness_idle_',
+    frameDelay: 0.1,
+    img: 'resources/units/f4_emptiness.png',
+    plist: 'resources/units/f4_emptiness.plist',
+  },
+  f4EmptinessIdle: {
+    name: 'f4EmptinessIdle',
+    framePrefix: 'f4_emptiness_idle_',
+    frameDelay: 0.1,
+    img: 'resources/units/f4_emptiness.png',
+    plist: 'resources/units/f4_emptiness.plist',
+  },
+  f4EmptinessWalk: {
+    name: 'f4EmptinessWalk',
+    framePrefix: 'f4_emptiness_walk_',
+    frameDelay: 0.09,
+    img: 'resources/units/f4_emptiness.png',
+    plist: 'resources/units/f4_emptiness.plist',
+  },
+  f4EmptinessAttack: {
+    name: 'f4EmptinessAttack',
+    framePrefix: 'f4_emptiness_attack_',
+    frameDelay: 0.08,
+    img: 'resources/units/f4_emptiness.png',
+    plist: 'resources/units/f4_emptiness.plist',
+  },
+  f4EmptinessHit: {
+    name: 'f4EmptinessHit',
+    framePrefix: 'f4_emptiness_damage_',
+    frameDelay: 0.06,
+    img: 'resources/units/f4_emptiness.png',
+    plist: 'resources/units/f4_emptiness.plist',
+  },
+  f4EmptinessDeath: {
+    name: 'f4EmptinessDeath',
+    framePrefix: 'f4_emptiness_death_',
+    frameDelay: 0.12,
+    img: 'resources/units/f4_emptiness.png',
+    plist: 'resources/units/f4_emptiness.plist',
+  },
+
+  // Custom unit: Xeniel, the Champion
+  neutralXenielBreathing: { name: "neutralXenielBreathing", framePrefix: "neutral_xeniel_breathing_", frameDelay: 0.16, img: "resources/units/neutral_xeniel.png", plist: "resources/units/neutral_xeniel.plist" },
+  neutralXenielIdle:      { name: "neutralXenielIdle",      framePrefix: "neutral_xeniel_idle_",      frameDelay: 0.14, img: "resources/units/neutral_xeniel.png", plist: "resources/units/neutral_xeniel.plist" },
+  neutralXenielRun:       { name: "neutralXenielRun",       framePrefix: "neutral_xeniel_walk_",      frameDelay: 0.09, img: "resources/units/neutral_xeniel.png", plist: "resources/units/neutral_xeniel.plist" },
+  neutralXenielAttack:    { name: "neutralXenielAttack",    framePrefix: "neutral_xeniel_attack_",    frameDelay: 0.06, img: "resources/units/neutral_xeniel.png", plist: "resources/units/neutral_xeniel.plist" },
+  neutralXenielHit:       { name: "neutralXenielHit",       framePrefix: "neutral_xeniel_damage_",    frameDelay: 0.09, img: "resources/units/neutral_xeniel.png", plist: "resources/units/neutral_xeniel.plist" },
+  neutralXenielDeath:     { name: "neutralXenielDeath",     framePrefix: "neutral_xeniel_death_",     frameDelay: 0.11, img: "resources/units/neutral_xeniel.png", plist: "resources/units/neutral_xeniel.plist" },
+
   core_gem_ring_inner_light: { name: 'core_gem_ring_inner_light', img: 'resources/core_gem/inner_ring_light.png' },
   core_gem_ring_outer_light: { name: 'core_gem_ring_outer_light', img: 'resources/core_gem/outer_ring_light.png' },
   core_gem_ring_inner_dots: { name: 'core_gem_ring_inner_dots', img: 'resources/core_gem/outer_dots_light.png' },

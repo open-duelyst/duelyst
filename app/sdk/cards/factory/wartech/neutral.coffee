@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -143,14 +144,10 @@ class CardFactory_WartechSet_Neutral
       card.setCardSetId(CardSet.Wartech)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_bloodbound_mentor_name")
-      card.setDescription(i18next.t("cards.neutral_bloodbound_mentor_desc"))
       card.atk = 3
-      card.maxHP = 4
+      card.maxHP = 4 # [NO-BBS-SYNERGY] no ability (Bloodbound synergy removed)
       card.manaCost = 3
       card.rarityId = Rarity.Epic
-      card.setInherentModifiersContextObjects([
-        ModifierSynergizeDrawBloodboundSpell.createContextObject()
-      ])
       card.setFXResource(["FX.Cards.Neutral.Moebius"])
       card.setBoundingBoxWidth(95)
       card.setBoundingBoxHeight(75)
@@ -490,7 +487,7 @@ class CardFactory_WartechSet_Neutral
       card.setCardSetId(CardSet.Wartech)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_recombobulus_name")
-      card.setDescription(i18next.t("cards.neutral_recombobulus_desc"))
+      card.setDescription("At the end of your turn, if you have any unspent mana, this gains +1/+2.")
       card.setFXResource(["FX.Cards.Neutral.BloodtearAlchemist"])
       card.setBaseSoundResource(
         apply : RSX.sfx_unit_deploy.audio
@@ -511,19 +508,11 @@ class CardFactory_WartechSet_Neutral
         death : RSX.neutralHatredDeath.name
       )
       card.atk = 2
-      card.maxHP = 3
+      card.maxHP = 2
       card.manaCost = 2
       card.rarityId = Rarity.Common
-      card.addKeywordClassToInclude(ModifierOpeningGambit)
-      card.setFollowups([
-        {
-          id: Cards.Spell.FollowupRandomTeleport
-          spellFilterType: SpellFilterType.NeutralDirect
-          teleportPattern: CONFIG.PATTERN_1SPACE
-          canTargetGeneral: false
-          patternSourceIsTarget: true
-        }
-      ])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierEndTurnUnspentManaBuff.createContextObject()])
+      
 
     if (identifier == Cards.Neutral.Reliquarian)
       card = new Unit(gameSession)
@@ -826,10 +815,10 @@ class CardFactory_WartechSet_Neutral
       card.setCardSetId(CardSet.Wartech)
       card.factionId = Factions.Neutral
       card.name = i18next.t("cards.neutral_silver_name")
-      card.setDescription(i18next.t("cards.neutral_silver_desc"))
+      card.setDescription("When you summon a Mech (including this), each allied Mech gains the basic keywords of each other allied Mech.")
       card.raceId = Races.Mech
-      card.atk = 7
-      card.maxHP = 5
+      card.atk = 4
+      card.maxHP = 8
       card.manaCost = 6
       card.rarityId = Rarity.Legendary
       card.setInherentModifiersContextObjects([ModifierSummonWatchMechsShareKeywords.createContextObject()])

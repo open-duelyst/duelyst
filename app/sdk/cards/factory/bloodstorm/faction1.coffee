@@ -79,15 +79,11 @@ class CardFactory_BloodstormSet_Faction1
         death : RSX.f1SunBreakerDeath.name
       )
       card.atk = 2
-      card.maxHP = 4
+      card.maxHP = 4 # [NO-BBS-SYNERGY] Forcefield only (Bloodbound clause removed)
       card.manaCost = 4
       card.rarityId = Rarity.Rare
-      contextObject = PlayerModifierChangeSignatureCard.createContextObject({id: Cards.Spell.TempestBBS})
-      contextObject.activeInHand = contextObject.activeInDeck = contextObject.activeInSignatureCards = false
-      contextObject.activeOnBoard = true
       card.setInherentModifiersContextObjects([
-        ModifierForcefield.createContextObject(),
-        ModifierCardControlledPlayerModifiers.createContextObjectOnBoardToTargetOwnPlayer([contextObject], "Your Bloodbound Spell is Tempest")
+        ModifierForcefield.createContextObject()
       ])
 
     if (identifier == Cards.Faction1.Scintilla)

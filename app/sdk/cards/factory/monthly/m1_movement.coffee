@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -81,7 +82,7 @@ class CardFactory_Monthly_M1_Movement
       card.factionId = Factions.Neutral
       card.setAvailableAt(1446336000000)
       card.name = i18next.t("cards.neutral_wind_runner_name")
-      card.setDescription(i18next.t("cards.neutral_wind_runner_desc"))
+      card.setDescription("After this moves or teleports, give nearby allied minions +1/+1.")
       card.setFXResource(["FX.Cards.Neutral.WindRunner"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_nethersummoning.audio
@@ -107,9 +108,7 @@ class CardFactory_Monthly_M1_Movement
       card.rarityId = Rarity.Rare
       statContextObject = Modifier.createContextObjectWithAttributeBuffs(1,1)
       statContextObject.appliedName = i18next.t("modifiers.neutral_wind_runner_modifier")
-      card.setInherentModifiersContextObjects([
-        ModifierMyMoveWatchApplyModifiers.createContextObject([statContextObject], false, true, false, 1, false, "After this minion moves, give all friendly minions around it +1/+1")
-      ])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierMoveOrTeleportBuffNearby.createContextObject()])
 
     if (identifier == Cards.Neutral.Mogwai)
       card = new Unit(gameSession)
@@ -117,7 +116,7 @@ class CardFactory_Monthly_M1_Movement
       card.factionId = Factions.Neutral
       card.setAvailableAt(1446336000000)
       card.name = i18next.t("cards.neutral_mogwai_name")
-      card.setDescription(i18next.t("cards.neutral_mogwai_desc"))
+      card.setDescription("Opening Gambit: This gains Attack equal to the highest Attack among allies.")
       card.setFXResource(["FX.Cards.Neutral.Mogwai"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_diretidefrenzy.audio
@@ -137,18 +136,18 @@ class CardFactory_Monthly_M1_Movement
         damage : RSX.neutralMogwaiHit.name
         death : RSX.neutralMogwaiDeath.name
       )
-      card.atk = 2
-      card.maxHP = 3
+      card.atk = 0
+      card.maxHP = 5
       card.manaCost = 3
       card.rarityId = Rarity.Epic
-      card.setInherentModifiersContextObjects([ModifierMyMoveWatchDrawCard.createContextObject()])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierOGCopyHighestAllyAtk.createContextObject()])
 
     if (identifier == Cards.Neutral.GhostLynx)
       card = new Unit(gameSession)
       card.factionId = Factions.Neutral
       card.setAvailableAt(1446336000000)
       card.name = i18next.t("cards.neutral_ghost_lynx_name")
-      card.setDescription(i18next.t("cards.neutral_ghost_lynx_desc"))
+      card.setDescription("Opening Gambit: Draw a card at the end of your turn.")
       card.setFXResource(["FX.Cards.Neutral.GhostLynx"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_diretidefrenzy.audio
@@ -170,18 +169,11 @@ class CardFactory_Monthly_M1_Movement
       )
       card.atk = 2
       card.maxHP = 1
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierOGDrawAtEndOfTurn.createContextObject()])
       card.manaCost = 2
       card.rarityId = Rarity.Common
       card.addKeywordClassToInclude(ModifierOpeningGambit)
-      card.setFollowups([
-        {
-          id: Cards.Spell.FollowupRandomTeleport
-          spellFilterType: SpellFilterType.NeutralDirect
-          _private: {
-            followupSourcePattern: CONFIG.PATTERN_3x3
-          }
-        }
-      ])
+      
 
     return card
 

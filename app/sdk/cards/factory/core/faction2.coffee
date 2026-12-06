@@ -1,3 +1,4 @@
+CustomPatch = require 'app/sdk/modifiers/modifierCustomPatch'
 # do not add this file to a package
 # it is specifically parsed by the package generation script
 
@@ -123,7 +124,7 @@ class CardFactory_CoreSet_Faction2
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.Blink}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Blink)
       card.setDescription(i18next.t("cards.faction_2_unit_kaelos_desc"))
 
     if (identifier == Cards.Faction2.AltGeneral)
@@ -167,7 +168,7 @@ class CardFactory_CoreSet_Faction2
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.ArcaneHeart}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was ArcaneHeart)
       card.setDescription(i18next.t("cards.faction_2_unit_reva_desc"))
 
     if (identifier == Cards.Faction2.ThirdGeneral)
@@ -213,7 +214,7 @@ class CardFactory_CoreSet_Faction2
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = {id: Cards.Spell.SwordsBBS}
+      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was SwordsBBS)
 
     if (identifier == Cards.Faction2.Heartseeker)
       card = new Unit(gameSession)
@@ -251,7 +252,7 @@ class CardFactory_CoreSet_Faction2
       card = new Unit(gameSession)
       card.factionId = Factions.Faction2
       card.name = i18next.t("cards.faction_2_unit_widowmaker_name")
-      card.setDescription(i18next.t("cards.faction_2_unit_widowmaker_desc"))
+      card.setDescription("When this attacks, draw a card at the end of your turn.")
       card.setFXResource(["FX.Cards.Faction2.Widowmaker"])
       card.setBaseSoundResource(
         apply : RSX.sfx_spell_deathstrikeseal.audio
@@ -271,11 +272,11 @@ class CardFactory_CoreSet_Faction2
         damage : RSX.f2RangedDamage.name
         death : RSX.f2RangedDeath.name
       )
-      card.atk = 2
-      card.maxHP = 3
+      card.atk = 3
+      card.maxHP = 1
       card.manaCost = 3
       card.rarityId = Rarity.Fixed
-      card.setInherentModifiersContextObjects([ModifierRanged.createContextObject()])
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierAttackDrawEndTurn.createContextObject()])
 
     if (identifier == Cards.Faction2.KaidoAssassin)
       card = new Unit(gameSession)
@@ -477,7 +478,7 @@ class CardFactory_CoreSet_Faction2
         death : RSX.f2LanternFoxDeath.name
       )
       card.atk = 2
-      card.maxHP = 3
+      card.maxHP = 4
       card.manaCost = 3
       card.rarityId = Rarity.Epic
       card.setInherentModifiersContextObjects([ModifierTakeDamageWatchPutCardInHand.createContextObject({id: Cards.Spell.PhoenixFire})])
@@ -512,8 +513,8 @@ class CardFactory_CoreSet_Faction2
       card.maxHP = 3
       card.manaCost = 3
       card.rarityId = Rarity.Common
-      card.setInherentModifiersContextObjects([ ModifierTakeDamageWatchDamageEnemy.createContextObject(1) ])
-      card.setDescription(i18next.t("cards.faction_2_unit_jade_monk_desc"))
+      card.setInherentModifiersContextObjects([CustomPatch.ModifierCostLessPerSpellThisTurn.createContextObject()])
+      card.setDescription("This card costs 1 less for each spell you played this turn.")
 
     if (identifier == Cards.Faction2.ChakriAvatar)
       card = new Unit(gameSession)
@@ -715,11 +716,13 @@ class CardFactory_CoreSet_Faction2
     if (identifier == Cards.Spell.Blink)
       card = new Spell(gameSession)
       card.factionId = Factions.Faction2
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.Blink
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_2_spell_blink_name")
       card.setDescription(i18next.t("cards.faction_2_spell_blink_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.spellFilterType = SpellFilterType.AllyDirect
       card.setFXResource(["FX.Cards.Spell.Blink"])
       card.setFollowups([
@@ -741,11 +744,13 @@ class CardFactory_CoreSet_Faction2
     if (identifier == Cards.Spell.ArcaneHeart)
       card = new SpellSpawnEntityNearbyGeneral(gameSession)
       card.factionId = Factions.Faction2
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.ArcaneHeart
+      card.setAvailableAt(0) # [BBS-NORMAL] available
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.name = i18next.t("cards.faction_2_spell_arcane_heart_name")
       card.setDescription(i18next.t("cards.faction_2_spell_arcane_heart_description"))
-      card.manaCost = 1
+      card.manaCost = 2 # [BBS-NORMAL] cost
       card.filterNearGeneral = true
       card.cardDataOrIndexToSpawn = {id: Cards.Faction2.Heartseeker}
       card.setFXResource(["FX.Cards.Spell.ArcaneHeart"])
@@ -760,12 +765,13 @@ class CardFactory_CoreSet_Faction2
     if (identifier == Cards.Spell.SwordsBBS)
       card = new SpellSwordsBBS(gameSession)
       card.factionId = Factions.Faction2
-      card.setIsHiddenInCollection(true)
+      card.setIsHiddenInCollection(false) # [BBS-NORMAL] collectible
       card.id = Cards.Spell.SwordsBBS
+      card.setAvailableAt(0) # [BBS-NORMAL] available
       card.name = i18next.t("cards.faction_2_spell_petal_flurry_name")
       card.setDescription(i18next.t("cards.faction_2_spell_petal_flurry_desc"))
-      card.manaCost = 1
-      card.rarityId = Rarity.TokenUnit
+      card.manaCost = 2 # [BBS-NORMAL] cost
+      card.rarityId = Rarity.Fixed # [BBS-NORMAL] free/uncraftable
       card.setFXResource(["FX.Cards.Spell.PetalFlurry"])
       card.setBaseSoundResource(
         apply : RSX.sfx_loot_crate_reveal.audio

@@ -1,3 +1,4 @@
+CustomPatch = require './modifierCustomPatch'
 Modifier =           require './modifier'
 ModifierDestructible = require './modifierDestructible'
 ModifierRanged = require './modifierRanged'
@@ -21,6 +22,7 @@ ModifierImmuneToDamageByGeneral =   require './modifierImmuneToDamageByGeneral'
 ModifierImmuneToDamageByRanged =   require './modifierImmuneToDamageByRanged'
 ModifierImmuneToDamageBySpells = require './modifierImmuneToDamageBySpells'
 ModifierImmuneToSpellsByEnemy = require './modifierImmuneToSpellsByEnemy'
+ModifierVeil = require './modifierVeil'
 ModifierImmuneToSpells = require './modifierImmuneToSpells'
 ModifierFirstBlood =     require './modifierFirstBlood'
 ModifierProvoke =       require './modifierProvoke'
@@ -49,6 +51,7 @@ ModifierKillWatchSpawnEntity = require './modifierKillWatchSpawnEntity'
 ModifierDyingWishBonusMana = require './modifierDyingWishBonusMana'
 ModifierDyingWishDrawCard = require './modifierDyingWishDrawCard'
 ModifierDyingWishSpawnEntity = require './modifierDyingWishSpawnEntity'
+ModifierDyingWishRespawnWeaker = require './modifierDyingWishRespawnWeaker'
 ModifierCollectableBonusMana = require './modifierCollectableBonusMana'
 ModifierSpellWatchSpawnEntity = require './modifierSpellWatchSpawnEntity'
 ModifierSpellWatch = require './modifierSpellWatch'
@@ -230,6 +233,7 @@ ModifierCostChangeIfMyGeneralDamagedLastTurn = require './modifierCostChangeIfMy
 ModifierMyGeneralDamagedWatchBuffSelfAndDrawACard = require './modifierMyGeneralDamagedWatchBuffSelfAndDrawACard'
 ModifierDynamicCountModifySelf = require './modifierDynamicCountModifySelf'
 ModifierCostEqualGeneralHealth = require './modifierCostEqualGeneralHealth'
+ModifierCostByMinionDiff = require './modifierCostByMinionDiff'
 ModifierStackingShadowsBonusDamage = require './modifierStackingShadowsBonusDamage'
 ModifierDynamicCountModifySelfByShadowTilesOnBoard = require './modifierDynamicCountModifySelfByShadowTilesOnBoard'
 ModifierBattlePet = require 'app/sdk/modifiers/modifierBattlePet'
@@ -801,6 +805,9 @@ class ModifierFactory
       return ModifierImmuneToDamageByRanged
     if (modifierType == ModifierImmuneToDamageByGeneral.type)
       return ModifierImmuneToDamageByGeneral
+    if (modifierType == ModifierVeil.type)
+      return ModifierVeil
+
     if (modifierType == ModifierImmuneToSpellsByEnemy.type)
       return ModifierImmuneToSpellsByEnemy
     if (modifierType == ModifierImmuneToAttacksByGeneral.type)
@@ -827,6 +834,75 @@ class ModifierFactory
       return ModifierSummonWatchHealSelf
     if (modifierType == ModifierDamageGeneralOnAttack.type)
       return ModifierDamageGeneralOnAttack
+    if (modifierType == ModifierDyingWishRespawnWeaker.type)
+      return ModifierDyingWishRespawnWeaker
+
+    if (modifierType == CustomPatch.ModifierPreventAllHealing.type)
+      return CustomPatch.ModifierPreventAllHealing
+
+    if (modifierType == CustomPatch.ModifierUntargetableAtFullHP.type)
+      return CustomPatch.ModifierUntargetableAtFullHP
+
+    if (modifierType == CustomPatch.ModifierEndTurnUnspentManaBuff.type)
+      return CustomPatch.ModifierEndTurnUnspentManaBuff
+
+    if (modifierType == CustomPatch.ModifierTakeDamageDestroyMinion.type)
+      return CustomPatch.ModifierTakeDamageDestroyMinion
+
+    if (modifierType == CustomPatch.ModifierStartTurnSwapGenerals.type)
+      return CustomPatch.ModifierStartTurnSwapGenerals
+
+    if (modifierType == CustomPatch.ModifierOverwhelm.type)
+      return CustomPatch.ModifierOverwhelm
+
+    if (modifierType == CustomPatch.ModifierAttackDrawEndTurn.type)
+      return CustomPatch.ModifierAttackDrawEndTurn
+
+    if (modifierType == CustomPatch.ModifierOGCopyHighestAllyAtk.type)
+      return CustomPatch.ModifierOGCopyHighestAllyAtk
+
+    if (modifierType == CustomPatch.ModifierOGHealthPerNearbyEnemy.type)
+      return CustomPatch.ModifierOGHealthPerNearbyEnemy
+
+    if (modifierType == CustomPatch.ModifierAttackSplash3.type)
+      return CustomPatch.ModifierAttackSplash3
+
+    if (modifierType == CustomPatch.ModifierTakeDamageCloneExact.type)
+      return CustomPatch.ModifierTakeDamageCloneExact
+
+    if (modifierType == CustomPatch.ModifierTakeDamageBuffAtk2.type)
+      return CustomPatch.ModifierTakeDamageBuffAtk2
+
+    if (modifierType == CustomPatch.ModifierAuraAtkPerNearbyAlly.type)
+      return CustomPatch.ModifierAuraAtkPerNearbyAlly
+
+    if (modifierType == CustomPatch.ModifierOGBuffNearbyAlliesAtk1.type)
+      return CustomPatch.ModifierOGBuffNearbyAlliesAtk1
+
+    if (modifierType == CustomPatch.ModifierCostLessIfEnemyGeneralDamaged.type)
+      return CustomPatch.ModifierCostLessIfEnemyGeneralDamaged
+
+    if (modifierType == CustomPatch.ModifierCostLessPerSpellThisTurn.type)
+      return CustomPatch.ModifierCostLessPerSpellThisTurn
+
+    if (modifierType == CustomPatch.ModifierOGDrawAtEndOfTurn.type)
+      return CustomPatch.ModifierOGDrawAtEndOfTurn
+
+    if (modifierType == CustomPatch.ModifierDyingWishSpawnBehindGeneral.type)
+      return CustomPatch.ModifierDyingWishSpawnBehindGeneral
+
+    if (modifierType == CustomPatch.ModifierOGDamageNearbyAllyForAtk2.type)
+      return CustomPatch.ModifierOGDamageNearbyAllyForAtk2
+
+    if (modifierType == CustomPatch.ModifierMoveOrTeleportBuffNearby.type)
+      return CustomPatch.ModifierMoveOrTeleportBuffNearby
+
+    if (modifierType == CustomPatch.ModifierReplaceSummonBehindGeneral.type)
+      return CustomPatch.ModifierReplaceSummonBehindGeneral
+
+    if (modifierType == CustomPatch.ModifierEndTurnDrawOnce.type)
+      return CustomPatch.ModifierEndTurnDrawOnce
+
     if (modifierType == ModifierDyingWishSpawnEntity.type)
       return ModifierDyingWishSpawnEntity
     if (modifierType == ModifierStartTurnWatchSpawnEntity.type)
@@ -1199,6 +1275,8 @@ class ModifierFactory
       return ModifierDynamicCountModifySelf
     if (modifierType == ModifierCostEqualGeneralHealth.type)
       return ModifierCostEqualGeneralHealth
+    if (modifierType == ModifierCostByMinionDiff.type)
+      return ModifierCostByMinionDiff
     if (modifierType == ModifierStackingShadowsBonusDamage.type)
       return ModifierStackingShadowsBonusDamage
     if (modifierType == ModifierDynamicCountModifySelfByShadowTilesOnBoard.type)

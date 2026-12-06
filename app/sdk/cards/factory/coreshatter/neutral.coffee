@@ -24,6 +24,10 @@ SpellFilterType = require 'app/sdk/spells/spellFilterType'
 SpellHealYourGeneral = require 'app/sdk/spells/spellHealYourGeneral'
 
 Modifier = require 'app/sdk/modifiers/modifier'
+ModifierDyingWishRespawnWeaker = require 'app/sdk/modifiers/modifierDyingWishRespawnWeaker'
+ModifierCardControlledPlayerModifiers = require 'app/sdk/modifiers/modifierCardControlledPlayerModifiers'
+ModifierSummonWatchFromActionBarApplyModifiers = require 'app/sdk/modifiers/modifierSummonWatchFromActionBarApplyModifiers'
+PlayerModifierManaModifier = require 'app/sdk/playerModifiers/playerModifierManaModifier'
 ModifierEnemySpellWatchHealMyGeneral = require 'app/sdk/modifiers/modifierEnemySpellWatchHealMyGeneral'
 ModifierFirstBlood = require 'app/sdk/modifiers/modifierFirstBlood'
 ModifierReplaceWatchApplyModifiersToReplaced = require 'app/sdk/modifiers/modifierReplaceWatchApplyModifiersToReplaced'
@@ -36,6 +40,7 @@ ModifierReplaceWatchShuffleCardIntoDeck = require 'app/sdk/modifiers/modifierRep
 ModifierEndTurnWatchAnyPlayerPullRandomUnits = require 'app/sdk/modifiers/modifierEndTurnWatchAnyPlayerPullRandomUnits'
 ModifierOpponentSummonWatchSummonMinionInFront = require 'app/sdk/modifiers/modifierOpponentSummonWatchSummonMinionInFront'
 ModifierProvoke = require 'app/sdk/modifiers/modifierProvoke'
+ModifierVeil = require 'app/sdk/modifiers/modifierVeil'
 ModifierEndTurnWatchGainLastSpellPlayedThisTurn = require 'app/sdk/modifiers/modifierEndTurnWatchGainLastSpellPlayedThisTurn'
 ModifierOnSummonFromHandApplyEmblems = require 'app/sdk/modifiers/modifierOnSummonFromHandApplyEmblems'
 ModifierSummonWatchBurnOpponentCards = require 'app/sdk/modifiers/modifierSummonWatchBurnOpponentCards'
@@ -48,12 +53,14 @@ ModifierTokenCreator = require 'app/sdk/modifiers/modifierTokenCreator'
 ModifierTranscendance = require 'app/sdk/modifiers/modifierTranscendance'
 ModifierMyAttackWatchApplyModifiersToAllies = require 'app/sdk/modifiers/modifierMyAttackWatchApplyModifiersToAllies'
 ModifierOpeningGambit = require 'app/sdk/modifiers/modifierOpeningGambit'
+ModifierOpeningGambitApplyModifiers = require 'app/sdk/modifiers/modifierOpeningGambitApplyModifiers'
 ModifierOpeningGambitTransformHandIntoLegendaries = require 'app/sdk/modifiers/modifierOpeningGambitTransformHandIntoLegendaries'
 ModifierEndTurnWatchAnyPlayerHsuku = require 'app/sdk/modifiers/modifierEndTurnWatchAnyPlayerHsuku'
 ModifierIntensify = require 'app/sdk/modifiers/modifierIntensify'
 ModifierCounterIntensify = require 'app/sdk/modifiers/modifierCounterIntensify'
 ModifierCannotBeRemovedFromHand = require 'app/sdk/modifiers/modifierCannotBeRemovedFromHand'
 ModifierQuestBuffNeutral = require 'app/sdk/modifiers/modifierQuestBuffNeutral'
+ModifierCostByMinionDiff = require 'app/sdk/modifiers/modifierCostByMinionDiff'
 
 PlayerModifierEmblemSummonWatchSingletonQuest = require 'app/sdk/playerModifiers/playerModifierEmblemSummonWatchSingletonQuest'
 
@@ -72,6 +79,49 @@ class CardFactory_CoreshatterSet_Neutral
    ###
   @cardForIdentifier: (identifier,gameSession) ->
     card = null
+
+
+    if (identifier == Cards.Neutral.Xeniel)
+      card = new Unit(gameSession)
+      card.factionId = Factions.Neutral
+      card.setCardSetId(CardSet.Coreshatter)
+      card.name = "Xeniel, the Champion"
+      card.setDescription("Airdrop\nOpening Gambit: Give nearby friendly minions +2/+2 and Forcefield.")
+      card.atk = 4
+      card.maxHP = 5
+      card.manaCost = 6
+      card.rarityId = Rarity.Legendary
+      card.raceId = Races.Arcanyst
+      statBuff = Modifier.createContextObjectWithAttributeBuffs(2, 2)
+      statBuff.appliedName = "Champion's Blessing"
+      forcefieldBuff = ModifierForcefield.createContextObject()
+      ogBuff = ModifierOpeningGambitApplyModifiers.createContextObjectForNearbyAllies([statBuff, forcefieldBuff], false)
+      card.setInherentModifiersContextObjects([
+        ModifierAirdrop.createContextObject(),
+        ogBuff
+      ])
+      card.addKeywordClassToInclude(ModifierForcefield)
+      card.setFXResource(["FX.Cards.Neutral.Purgatos"])
+      card.setBoundingBoxWidth(75)
+      card.setBoundingBoxHeight(80)
+      card.setBaseSoundResource(
+        apply : RSX.sfx_ui_booster_packexplode.audio
+        walk : RSX.sfx_singe2.audio
+        attack : RSX.sfx_neutral_dancingblades_attack_swing.audio
+        receiveDamage : RSX.sfx_neutral_dancingblades_hit.audio
+        attackDamage : RSX.sfx_neutral_golemdragonbone_impact.audio
+        death : RSX.sfx_neutral_golemdragonbone_death.audio
+      )
+      card.setBaseAnimResource(
+        breathing : RSX.neutralXenielBreathing.name
+        idle : RSX.neutralXenielIdle.name
+        walk : RSX.neutralXenielRun.name
+        attack : RSX.neutralXenielAttack.name
+        attackReleaseDelay: 0.0
+        attackDelay: 1.1
+        damage : RSX.neutralXenielHit.name
+        death : RSX.neutralXenielDeath.name
+      )
 
     if (identifier == Cards.Neutral.Singleton)
       card = new Unit(gameSession)
@@ -300,8 +350,10 @@ class CardFactory_CoreshatterSet_Neutral
       card.setCardSetId(CardSet.Coreshatter)
       card.factionId = Factions.Neutral
       card.name = "Worldcore Golem"
-      card.atk = 25
-      card.maxHP = 25
+      card.setDescription("This card costs 1 less for each enemy minion and 1 more for each allied minion.")
+      card.setInherentModifiersContextObjects([ModifierCostByMinionDiff.createContextObject()])
+      card.atk = 12
+      card.maxHP = 12
       card.manaCost = 9
       card.rarityId = Rarity.Common
       card.raceId = Races.Golem
@@ -724,13 +776,19 @@ class CardFactory_CoreshatterSet_Neutral
       card.setCardSetId(CardSet.Coreshatter)
       card.factionId = Factions.Neutral
       card.name = "Orbo the Ostentatious"
-      card.setDescription("Opening Gambit: Transform the cards in your action bar into random prismatic legendary cards.")
-      card.atk = 3
-      card.maxHP = 4
-      card.manaCost = 3
+      card.setDescription("Your minions cost 1 more. Minions you play gain +2/+2.")
+      card.atk = 1
+      card.maxHP = 6
+      card.manaCost = 4
       card.rarityId = Rarity.Legendary
+      orboManaContext = PlayerModifierManaModifier.createCostChangeContextObject(1, CardType.Unit)
+      orboManaContext.activeInHand = orboManaContext.activeInDeck = orboManaContext.activeInSignatureCards = false
+      orboManaContext.activeOnBoard = true
+      orboBuffContext = Modifier.createContextObjectWithAttributeBuffs(2, 2)
+      orboBuffContext.appliedName = "Ostentatious"
       card.setInherentModifiersContextObjects([
-        ModifierOpeningGambitTransformHandIntoLegendaries.createContextObject()
+        ModifierCardControlledPlayerModifiers.createContextObjectOnBoardToTargetOwnPlayer([orboManaContext], "Your minions cost 1 more."),
+        ModifierSummonWatchFromActionBarApplyModifiers.createContextObject([orboBuffContext], "+2/+2.")
       ])
       card.setFXResource(["FX.Cards.Neutral.GolemVanquisher"])
       card.setBoundingBoxWidth(45)
@@ -752,6 +810,42 @@ class CardFactory_CoreshatterSet_Neutral
         attackDelay: 0.5
         damage : RSX.neutralGoldloverHit.name
         death : RSX.neutralGoldloverDeath.name
+      )
+
+
+    if (identifier == Cards.Neutral.Emptiness)
+      card = new Unit(gameSession)
+      card.factionId = Factions.Neutral
+      card.setCardSetId(CardSet.Coreshatter)
+      card.name = "Emptiness"
+      card.setDescription("Dying Wish: Respawn with -1/-1.")
+      card.atk = 9
+      card.maxHP = 9
+      card.manaCost = 9
+      card.rarityId = Rarity.Epic
+      card.setInherentModifiersContextObjects([
+        ModifierDyingWishRespawnWeaker.createContextObject(0)
+      ])
+      card.setFXResource(["FX.Cards.Faction4.SpectralRevenant"])
+      card.setBoundingBoxWidth(75)
+      card.setBoundingBoxHeight(80)
+      card.setBaseSoundResource(
+        apply : RSX.sfx_unit_deploy.audio
+        walk : RSX.sfx_singe2.audio
+        attack : RSX.sfx_f4_blacksolus_attack_swing.audio
+        receiveDamage : RSX.sfx_f4_blacksolus_hit.audio
+        attackDamage : RSX.sfx_f4_blacksolus_attack_impact.audio
+        death : RSX.sfx_f4_blacksolus_death.audio
+      )
+      card.setBaseAnimResource(
+        breathing : RSX.f4EmptinessBreathing.name
+        idle : RSX.f4EmptinessIdle.name
+        walk : RSX.f4EmptinessWalk.name
+        attack : RSX.f4EmptinessAttack.name
+        attackReleaseDelay: 0.0
+        attackDelay: 0.55
+        damage : RSX.f4EmptinessHit.name
+        death : RSX.f4EmptinessDeath.name
       )
 
     if (identifier == Cards.Neutral.Hsuku)
