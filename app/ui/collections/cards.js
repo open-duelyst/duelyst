@@ -124,7 +124,11 @@ var CardsCollection = Backbone.Collection.extend({
       if (isUnlockableThroughProgression) {
         unlocksAtLevel = SDK.FactionProgression.levelRequiredForCard(cardId);
         unlocksWithFaction = SDK.FactionProgression.factionRequiredForCard(cardId);
-        unlocksWithFactionName = SDK.FactionFactory.factionForIdentifier(unlocksWithFaction).name;
+        var unlockFaction = SDK.FactionFactory.factionForIdentifier(unlocksWithFaction);
+        if (!unlockFaction) {
+          console.warn("Missing progression faction for card:", cardId, card.getName());
+        }
+        unlocksWithFactionName = unlockFaction ? unlockFaction.name : "";
       } else {
         unlocksAtLevel = 0;
       }

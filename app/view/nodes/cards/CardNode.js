@@ -573,7 +573,8 @@ var CardNode = SdkNode.extend({
               this._manaGemSprite.setVisible(false);
 
               const referenceSignatureCard = sdkCard.getReferenceSignatureCard();
-              if (referenceSignatureCard != null) {
+              // [NO-BBS-UI] show the Bloodbound ring only in challenges + boss battles
+              if (referenceSignatureCard != null && (SDK.GameSession.getInstance().isChallenge() || SDK.GameSession.getInstance().isBossBattle())) {
                 const signatureCardPosition = this._manaGemSprite.getPosition();
                 signatureCardPosition.x += 3.0;
                 signatureCardPosition.y -= 3.0;

@@ -51,6 +51,8 @@ const UnitNode = EntityNode.extend({
       const contentSize = this.entitySprite.getContentSize();
       const centerPositionForSprite = this.getCenterPosition();
       centerPositionForSprite.y += contentSize.height - shadowOffset * 2.0;
+      // Optional artwork-only offset: does not move stats or other support nodes.
+      if (spriteOptions.artworkOffsetY != null) { centerPositionForSprite.y += spriteOptions.artworkOffsetY; }
       this.entitySprite.setPosition(centerPositionForSprite);
       this.shadowSprite.setPosition(this.getGroundPosition());
 

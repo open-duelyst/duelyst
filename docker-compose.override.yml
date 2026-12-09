@@ -13,6 +13,8 @@ services:
       - ./app/data/resources.js:/duelyst/app/data/resources.js
       - ./app/sdk/cards/cardsLookup.coffee:/duelyst/app/sdk/cards/cardsLookup.coffee
       - ./app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee:/duelyst/app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee
+      - ./server/ai/scoring/intent/intent_followup.js:/duelyst/server/ai/scoring/intent/intent_followup.js
+      - ./server/templates:/duelyst/server/templates
   sp:
     volumes:
       - ./app/sdk:/duelyst/app/sdk
@@ -26,15 +28,18 @@ services:
       - ./app/data/resources.js:/duelyst/app/data/resources.js
       - ./app/sdk/cards/cardsLookup.coffee:/duelyst/app/sdk/cards/cardsLookup.coffee
       - ./app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee:/duelyst/app/sdk/cards/factory/monthly/m3_opening_gambit_buff.coffee
+      - ./server/ai/scoring/intent/intent_followup.js:/duelyst/server/ai/scoring/intent/intent_followup.js
 
   game:
     volumes:
       - ./app/sdk:/duelyst/app/sdk
       - ./app/data/resources.js:/duelyst/app/data/resources.js
       - ./app/common/config.js:/duelyst/app/common/config.js
+      - ./server/ai/scoring/intent/intent_followup.js:/duelyst/server/ai/scoring/intent/intent_followup.js
 
   worker:
     volumes:
       - ./app/sdk:/duelyst/app/sdk
       - ./app/data/resources.js:/duelyst/app/data/resources.js
       - ./app/common/config.js:/duelyst/app/common/config.js
+      - ./server/ai/scoring/intent/intent_followup.js:/duelyst/server/ai/scoring/intent/intent_followup.js

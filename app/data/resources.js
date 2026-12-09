@@ -44,7 +44,7 @@ const _ = require('underscore');
 const RSX = {
   f4EmptinessBreathing: {
     name: 'f4EmptinessBreathing',
-    framePrefix: 'f4_emptiness_idle_',
+    framePrefix: 'f4_emptiness_breathing_',
     frameDelay: 0.1,
     img: 'resources/units/f4_emptiness.png',
     plist: 'resources/units/f4_emptiness.plist',

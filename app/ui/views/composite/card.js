@@ -470,7 +470,8 @@ var CardCompositeView = Backbone.Marionette.CompositeView.extend({
         if (referenceSignatureCard != null) {
           var signatureAnimResource = referenceSignatureCard.getAnimResource();
           if (signatureAnimResource != null) {
-            this._signatureSpriteData = UtilsUI.getCocosSpriteData(signatureAnimResource.idle);
+            // [NO-BBS-UI] collection/deck views never show the general's Bloodbound slot icon
+            // [NO-BBS-UI] disabled: this._signatureSpriteData = UtilsUI.getCocosSpriteData(signatureAnimResource.idle);
           }
         }
       }

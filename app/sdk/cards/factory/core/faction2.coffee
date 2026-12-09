@@ -124,7 +124,7 @@ class CardFactory_CoreSet_Faction2
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Blink)
+      card.signatureCardData = {id: Cards.Spell.Blink} # [BBS-RESTORE] restored for challenges + boss battles (was Blink)
       card.setDescription(i18next.t("cards.faction_2_unit_kaelos_desc"))
 
     if (identifier == Cards.Faction2.AltGeneral)
@@ -168,7 +168,7 @@ class CardFactory_CoreSet_Faction2
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was ArcaneHeart)
+      card.signatureCardData = {id: Cards.Spell.ArcaneHeart} # [BBS-RESTORE] restored for challenges + boss battles (was ArcaneHeart)
       card.setDescription(i18next.t("cards.faction_2_unit_reva_desc"))
 
     if (identifier == Cards.Faction2.ThirdGeneral)
@@ -214,7 +214,7 @@ class CardFactory_CoreSet_Faction2
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was SwordsBBS)
+      card.signatureCardData = {id: Cards.Spell.SwordsBBS} # [BBS-RESTORE] restored for challenges + boss battles (was SwordsBBS)
 
     if (identifier == Cards.Faction2.Heartseeker)
       card = new Unit(gameSession)

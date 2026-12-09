@@ -57,10 +57,10 @@ const ScoreForIntentFollowup = function (card, targetPosition, cardIntents, allF
             if (followupCard != null) {
               setupFollowupCard(rootCard, card, followupCard, i);
               followupCards.push(followupCard);
-            }
 
-            // recursive find followups for followup
-            followupCards = followupCards.concat(generateFollowupCards(followupCard));
+              // recursive find followups for followup [AI-FOLLOWUP-FIX] only if the card was created
+              followupCards = followupCards.concat(generateFollowupCards(followupCard));
+            }
           }
         }
         return followupCards;
@@ -113,6 +113,8 @@ const findBestFollowup = function (followupSourcePosition, followupIntents, scor
     const followupIntent = followupIntents[i];
     const followupIndex = followupIntent.followupIndex != null ? followupIntent.followupIndex : i;
     const followupCard = allFollowupCards[followupIndex];
+    // [AI-FOLLOWUP-FIX] skip intents that reference a followup index that was never generated
+    if (followupCard == null) { continue; }
 
     // update followup source position
     followupCard.setFollowupSourcePosition(followupSourcePosition);

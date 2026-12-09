@@ -1,0 +1,20 @@
+[
+  {
+    "file": "app/sdk/cards/factory/coreshatter/neutral.coffee",
+    "backup": ".emptiness-display-fix/0.original",
+    "before": "8fe49b8b3f0105eb29116d547ef1e5d83180b1ca52118e0928cca85c74e9a6c9",
+    "after": "266098c97fd8350eb05d86068e1bb57b270593b5e23c43c8b01c8069735e1ebd"
+  },
+  {
+    "file": "app/view/nodes/cards/UnitNode.js",
+    "backup": ".emptiness-display-fix/1.original",
+    "before": "a6b363cf3531475b4b33f31dd946487b4d8bc93525c3b6c236480247695acf52",
+    "after": "5009ae626708ccff35bba5ca98d930da039a834e5f6f6bc7fe5006a91950f5a9"
+  },
+  {
+    "file": "app/common/utils/utils_ui.js",
+    "backup": ".emptiness-display-fix/2.original",
+    "before": "1654007ce05fbda4f1d23ec52fb312e6a4c7643f724bbf3ec53b3ed9d1f94615",
+    "after": "b4395db248c0378fba0c6a3a1c2c35e20df4dd902baad9ed137068005583c095"
+  }
+]

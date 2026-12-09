@@ -16,7 +16,7 @@ try
   firebaseServiceAccount = {
     project_id: config.get('firebase.projectId'),
     client_email: config.get('firebase.clientEmail'),
-    private_key: config.get('firebase.privateKey'),
+    private_key: config.get('firebase.privateKey').replace(/\\n/g, '\n'),
   }
   if !firebaseServiceAccount.project_id
     throw new Error('FIREBASE_PROJECT_ID must be set!')

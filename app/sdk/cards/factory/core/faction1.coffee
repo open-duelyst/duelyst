@@ -117,7 +117,7 @@ class CardFactory_CoreSet_Faction1
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Roar)
+      card.signatureCardData = {id: Cards.Spell.Roar} # [BBS-RESTORE] restored for challenges + boss battles (was Roar)
       card.setDescription(i18next.t("cards.faction_1_unit_argeon_desc"))
 
     if (identifier == Cards.Faction1.AltGeneral)
@@ -161,7 +161,7 @@ class CardFactory_CoreSet_Faction1
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Afterglow)
+      card.signatureCardData = {id: Cards.Spell.Afterglow} # [BBS-RESTORE] restored for challenges + boss battles (was Afterglow)
       card.setDescription(i18next.t("cards.faction_1_unit_ziran_desc"))
 
     if (identifier == Cards.Faction1.ThirdGeneral)
@@ -207,7 +207,7 @@ class CardFactory_CoreSet_Faction1
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was KingsGuardBBS)
+      card.signatureCardData = {id: Cards.Spell.KingsGuardBBS} # [BBS-RESTORE] restored for challenges + boss battles (was KingsGuardBBS)
       card.addKeywordClassToInclude(ModifierBanding)
       card.addKeywordClassToInclude(ModifierProvoke)
 

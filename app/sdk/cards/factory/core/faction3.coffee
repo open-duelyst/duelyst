@@ -119,7 +119,7 @@ class CardFactory_CoreSet_Faction3
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was WindShroud)
+      card.signatureCardData = {id: Cards.Spell.WindShroud} # [BBS-RESTORE] restored for challenges + boss battles (was WindShroud)
 
     if (identifier == Cards.Faction3.AltGeneral)
       card = new Unit(gameSession)
@@ -163,7 +163,7 @@ class CardFactory_CoreSet_Faction3
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was PsionicStrike)
+      card.signatureCardData = {id: Cards.Spell.PsionicStrike} # [BBS-RESTORE] restored for challenges + boss battles (was PsionicStrike)
 
     if (identifier == Cards.Faction3.ThirdGeneral)
       card = new Unit(gameSession)
@@ -208,7 +208,7 @@ class CardFactory_CoreSet_Faction3
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was DebuffBBS)
+      card.signatureCardData = {id: Cards.Spell.DebuffBBS} # [BBS-RESTORE] restored for challenges + boss battles (was DebuffBBS)
 
     if (identifier == Cards.Faction3.WindShrike)
       card = new Unit(gameSession)

@@ -126,7 +126,7 @@ class CardFactory_CoreSet_Faction6
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Warbird)
+      card.signatureCardData = {id: Cards.Spell.Warbird} # [BBS-RESTORE] restored for challenges + boss battles (was Warbird)
 
     if (identifier == Cards.Faction6.AltGeneral)
       card = new Unit(gameSession)
@@ -170,7 +170,7 @@ class CardFactory_CoreSet_Faction6
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was KineticSurge)
+      card.signatureCardData = {id: Cards.Spell.KineticSurge} # [BBS-RESTORE] restored for challenges + boss battles (was KineticSurge)
 
     if (identifier == Cards.Faction6.ThirdGeneral)
       card = new Unit(gameSession)
@@ -215,7 +215,7 @@ class CardFactory_CoreSet_Faction6
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was StunBBS)
+      card.signatureCardData = {id: Cards.Spell.StunBBS} # [BBS-RESTORE] restored for challenges + boss battles (was StunBBS)
       card.addKeywordClassToInclude(ModifierStun)
 
     if (identifier == Cards.Faction6.FenrirWarmaster)

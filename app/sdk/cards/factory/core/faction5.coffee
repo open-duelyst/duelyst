@@ -125,7 +125,7 @@ class CardFactory_CoreSet_Faction5
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Overload)
+      card.signatureCardData = {id: Cards.Spell.Overload} # [BBS-RESTORE] restored for challenges + boss battles (was Overload)
 
     if (identifier == Cards.Faction5.AltGeneral)
       card = new Unit(gameSession)
@@ -169,7 +169,7 @@ class CardFactory_CoreSet_Faction5
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was SeekingEye)
+      card.signatureCardData = {id: Cards.Spell.SeekingEye} # [BBS-RESTORE] restored for challenges + boss battles (was SeekingEye)
 
     if (identifier == Cards.Faction5.ThirdGeneral)
       card = new Unit(gameSession)
@@ -214,7 +214,7 @@ class CardFactory_CoreSet_Faction5
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was EggBBS)
+      card.signatureCardData = {id: Cards.Spell.EggBBS} # [BBS-RESTORE] restored for challenges + boss battles (was EggBBS)
 
     if (identifier == Cards.Faction5.EarthWalker)
       card = new Unit(gameSession)

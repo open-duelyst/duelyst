@@ -456,7 +456,11 @@ UtilsUI.getCocosSpriteFrameData = function (spriteFrame) {
  */
 UtilsUI.showCocosSprite = function ($element, glData, spriteData, callback, animated, card, specialSpriteData, specialSound, scale) {
   if (animated == null) { animated = true; }
-  if (scale == null) { scale = CONFIG.SCALE; }
+  if (scale == null) {
+    const cardOptionsForScale = card && card.getCardOptions();
+    const spriteOptionsForScale = card && card.getSpriteOptions();
+    scale = spriteOptionsForScale && spriteOptionsForScale.artworkOffsetY != null && cardOptionsForScale && cardOptionsForScale.scale != null ? cardOptionsForScale.scale : CONFIG.SCALE;
+  }
 
   // reset gl data
   UtilsUI.resetCocosSprite(glData);

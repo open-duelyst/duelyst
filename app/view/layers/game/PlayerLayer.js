@@ -258,8 +258,8 @@ const PlayerLayer = BaseLayer.extend({
       currentCard = sdkPlayer.getCurrentSignatureCard();
     }
 
-    // [NO-BBS-UI] hide the slot node outside challenge mode (and never touch it there)
-    if (!SDK.GameSession.getInstance().isChallenge()) {
+    // [NO-BBS-UI] hide the slot node outside challenges + boss battles (and never touch it there)
+    if (!SDK.GameSession.getInstance().isChallenge() && !SDK.GameSession.getInstance().isBossBattle()) {
       this._signatureCardNode.setVisible(false);
       return;
     }

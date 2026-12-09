@@ -847,6 +847,9 @@ class CardFactory_CoreshatterSet_Neutral
         damage : RSX.f4EmptinessHit.name
         death : RSX.f4EmptinessDeath.name
       )
+      # Emptiness 1x sprite scale
+      card.setSpriteOptions({scale: 1, artworkOffsetY: -81.5})
+      card.setCardOptions({scale: 1})
 
     if (identifier == Cards.Neutral.Hsuku)
       card = new Unit(gameSession)

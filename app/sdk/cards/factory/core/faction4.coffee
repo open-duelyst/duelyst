@@ -125,7 +125,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was Shadowspawn)
+      card.signatureCardData = {id: Cards.Spell.Shadowspawn} # [BBS-RESTORE] restored for challenges + boss battles (was Shadowspawn)
 
     if (identifier == Cards.Faction4.AltGeneral)
       card = new Unit(gameSession)
@@ -169,7 +169,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was AbyssalScar)
+      card.signatureCardData = {id: Cards.Spell.AbyssalScar} # [BBS-RESTORE] restored for challenges + boss battles (was AbyssalScar)
 
     if (identifier == Cards.Faction4.ThirdGeneral)
       card = new Unit(gameSession)
@@ -214,7 +214,7 @@ class CardFactory_CoreSet_Faction4
       )
       card.atk = 2
       card.maxHP = 25
-      card.signatureCardData = null # [BBS-NORMAL] bloodbound slot removed (was SacrificeBBS)
+      card.signatureCardData = {id: Cards.Spell.SacrificeBBS} # [BBS-RESTORE] restored for challenges + boss battles (was SacrificeBBS)
 
     if (identifier == Cards.Faction4.AbyssalCrawler)
       card = new Unit(gameSession)
